@@ -3,63 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Homecoming 2026 · Team &amp; Volunteers</title>
+<title>Homecoming 2026 · Team</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#f2f2f7">
 <style>
-  :root { --bg:#000; --card:#1c1c1e; --sep:rgba(84,84,88,.6); --text:#fff; --sec:rgba(235,235,245,.6); --gold:#d4af37; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 560px; margin: 0 auto; padding: 28px 16px 60px; }
-  .eyebrow { color: var(--gold); font-size: 12px; letter-spacing: .28em; text-transform: uppercase; font-weight: 600; }
-  h1 { font-size: 34px; font-weight: 800; letter-spacing: -.02em; margin: 6px 0 4px; }
-  .sub { color: var(--sec); font-size: 15px; margin: 0 0 22px; }
-  .hdr { color: var(--sec); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; margin: 26px 16px 8px; }
-  .group { background: var(--card); border-radius: 14px; overflow: hidden; }
-  a.row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; color: var(--text); text-decoration: none; position: relative; }
-  a.row + a.row:before { content: ''; position: absolute; top: 0; left: 64px; right: 0; height: 1px; background: var(--sep); }
-  a.row:active { background: #2c2c2e; }
-  .ico { width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 19px; flex: none; }
-  .t1 { font-weight: 600; } .t2 { color: var(--sec); font-size: 14px; margin-top: 1px; }
-  .grow { flex: 1; } .chev { color: rgba(235,235,245,.3); font-size: 22px; }
-  .steps { background: var(--card); border-radius: 14px; padding: 6px 16px; }
-  .step { display: flex; gap: 12px; padding: 10px 0; font-size: 15px; color: rgba(255,255,255,.88); }
-  .step + .step { border-top: 1px solid var(--sep); }
-  .n { width: 24px; height: 24px; border-radius: 12px; background: var(--gold); color: #000; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 1px; }
-  .foot { color: var(--sec); font-size: 13px; margin: 10px 16px 0; }
+:root{--bg:#f2f2f7;--card:#fff;--text:#1c1c1e;--sec:#6e6e73;--sep:rgba(60,60,67,.14);--navy:#13213a;--gold:#b8924a;--green:#248a3d;--red:#c4311f;--orange:#c76b00;--blue:#0a66d8;
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:"New York",ui-serif,Georgia,serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:22px 18px 50px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sec)}
+h1{font-family:var(--serif);font-weight:600;font-size:28px;margin:8px 0 4px}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:26px 0 10px}
+.sub{color:var(--sec);font-size:15px;margin:0 0 20px}
+.card{background:var(--card);border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(19,33,58,.06);padding:16px 18px}
+input{width:100%;font:500 18px var(--sans);padding:14px;border-radius:12px;border:1px solid var(--sep);background:#fff;outline:none}
+input:focus{border-color:var(--navy)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:600 17px var(--sans);text-align:center;margin-top:12px;cursor:pointer;color:#fff;background:var(--navy);text-decoration:none}
+.btn.light{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px var(--sep)}
+.choice{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:18px;margin-top:10px;box-shadow:inset 0 0 0 1px var(--sep);cursor:pointer;font-size:17px;font-weight:600}
+.choice small{display:block;font-weight:400;color:var(--sec);font-size:13px;margin-top:2px}
+.choice .ic{font-size:28px}
+.err{color:var(--red);font-size:14px;margin-top:10px;min-height:18px}
+.ready{text-align:center;padding:26px 18px}
+.ready .ic{font-size:54px}.ready b{display:block;font-size:22px;margin:10px 0 4px}
+.res a{display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid var(--sep);color:var(--text);text-decoration:none;font-size:16px}
+.res a span{color:var(--sec);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tile b{display:block;font-size:32px;font-weight:700;color:var(--navy);line-height:1.1}
+.tile span{font-size:13px;color:var(--sec)}
+.tile.hl{background:var(--navy)}.tile.hl b{color:#fff}.tile.hl span{color:#d9bd7f}
+.bar{height:8px;background:#e9e9ee;border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:9px 4px;border-bottom:1px solid var(--sep)}td.n{text-align:right;font-weight:600}
+.small{font-size:13px;color:var(--sec)}
+.links a{color:var(--blue);text-decoration:none;font-size:14px;margin-right:16px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="eyebrow">IITGN · Homecoming 2026</div>
-  <h1>Team &amp; Volunteers</h1>
-  <p class="sub">19–20 December · Ask the Alumni Relations team for your PIN.</p>
-
-  <div class="hdr">Volunteers</div>
-  <div class="group">
-    <a class="row" id="scan"><div class="ico" style="background:#007AFF">📷</div><div class="grow"><div class="t1">Open the scanner</div><div class="t2">Registration Desk · Gala Dinner · Help Desk</div></div><span class="chev">›</span></a>
-  </div>
-
-  <div class="hdr">How to scan</div>
-  <div class="steps">
-    <div class="step"><div class="n">1</div><div>Open the scanner, type the PIN and your name, then pick your counter.</div></div>
-    <div class="step"><div class="n">2</div><div><b>Registration Desk:</b> scan → tap their plate (Veg / Non-veg) → set the number of guests with − / + → tap a plate for each guest → <b>Save</b>. Guest passes are emailed to them.</div></div>
-    <div class="step"><div class="n">3</div><div><b>Gala Dinner:</b> scan and hand over the plate shown in big letters.</div></div>
-    <div class="step"><div class="n">4</div><div><b>Orange screen</b> (not activated, waiting for approval, already scanned): ask them kindly to wait a moment and call the Alumni Relations team.</div></div>
-    <div class="step"><div class="n">5</div><div>QR not scanning? Type their name in the search box.</div></div>
-  </div>
-
-  <div class="hdr">Alumni Relations team only</div>
-  <div class="group">
-    <a class="row" id="team"><div class="ico" style="background:#FF9500">🛡️</div><div class="grow"><div class="t1">Team console</div><div class="t2">Approve walk-ins · spare passes · fix anything</div></div><span class="chev">›</span></a>
-    <a class="row" id="dash"><div class="ico" style="background:#5856D6">📊</div><div class="grow"><div class="t1">Live dashboard</div><div class="t2">Who's in · plates · confirmations</div></div><span class="chev">›</span></a>
-    <a class="row" id="spares"><div class="ico" style="background:#AF52DE">🖨️</div><div class="grow"><div class="t1">Print spare passes</div><div class="t2">Team passes, always active</div></div><span class="chev">›</span></a>
-  </div>
-  <p class="foot">Alumni link (passes &amp; on-spot registration): iitgnalumni.github.io/homecoming2026/pass</p>
-</div>
+<div class="wrap" id="app"></div>
 <script>
-  var APP = 'https://script.google.com/macros/s/AKfycbz6yrBIFZ-q1KVqZTVjfxIZUhDS1V9a8cXxQsRqFp6qXWPO_7-auGIAE-ZAH5X6L3o_0w/exec';
-  ['scan', 'team', 'dash', 'spares'].forEach(function (k) { document.getElementById(k).href = APP + '?page=' + k; });
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbz6yrBIFZ-q1KVqZTVjfxIZUhDS1V9a8cXxQsRqFp6qXWPO_7-auGIAE-ZAH5X6L3o_0w/exec';
+  var app = document.getElementById('app'), timer = null;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function post(o) { return fetch(API, { method: 'POST', body: JSON.stringify(o) }).then(function (r) { return r.json(); }); }
+  function load() { try { return JSON.parse(localStorage.getItem('hc:vol') || 'null'); } catch (e) { return null; } }
+  function save(v) { localStorage.setItem('hc:vol', JSON.stringify(v)); }
+  var head = '<div class="eyebrow">IIT Gandhinagar · Alumni Relations</div><h1>Homecoming 2026</h1>';
+
+  function login() {
+    app.innerHTML = head + '<p class="sub">Team & volunteers. Enter your PIN once – this phone remembers it.</p>' +
+      '<div class="card"><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN"><input id="by" style="margin-top:10px" placeholder="Your name (optional)"><button class="btn" id="go">Continue</button><div class="err" id="err"></div></div>';
+    document.getElementById('go').onclick = function () {
+      var pin = document.getElementById('pin').value.trim(), by = document.getElementById('by').value.trim(), b = this;
+      if (!pin) return; b.disabled = true; b.textContent = 'Checking…';
+      post({ api: 'login', pin: pin }).then(function (r) {
+        b.disabled = false; b.textContent = 'Continue';
+        if (!r.ok) { document.getElementById('err').textContent = r.error || 'Wrong PIN'; return; }
+        save({ pin: pin, role: r.role, by: by, counter: '' }); choose();
+      }).catch(function () { b.disabled = false; b.textContent = 'Continue'; document.getElementById('err').textContent = 'No internet – try again.'; });
+    };
+  }
+  function choose() {
+    var v = load(); clearInterval(timer);
+    app.innerHTML = head + '<p class="sub">Where are you today' + (v.by ? ', ' + esc(v.by) : '') + '?</p>' +
+      '<div class="choice" data-c="desk"><span class="ic">🛎️</span><div>Registration Desk<small>Welcome alumni in – scan their QR</small></div></div>' +
+      '<div class="choice" data-c="gala"><span class="ic">🍽️</span><div>Gala Dinner<small>Scan the QR – see how many plates to serve</small></div></div>' +
+      (v.role === 'team' ? '<div class="choice" data-c="dash"><span class="ic">📊</span><div>Live dashboard<small>Replies, rooms, plates, arrivals</small></div></div>' : '') +
+      '<p class="small" style="margin-top:22px">Signed in as ' + (v.role === 'team' ? 'Alumni Relations team' : 'volunteer') + '. <a href="#" id="out">Sign out</a></p>';
+    [].forEach.call(document.querySelectorAll('.choice'), function (el) {
+      el.onclick = function () { var c = el.getAttribute('data-c'); if (c === 'dash') return dash(); v.counter = c; save(v); ready(); };
+    });
+    document.getElementById('out').onclick = function (e) { e.preventDefault(); localStorage.removeItem('hc:vol'); login(); };
+  }
+  function ready() {
+    var v = load(), desk = v.counter === 'desk';
+    app.innerHTML = head + '<div class="card ready"><div class="ic">' + (desk ? '🛎️' : '🍽️') + '</div><b>This phone is ready for the ' + (desk ? 'Registration Desk' : 'Gala Dinner') + '</b>' +
+      '<div class="small">Open the normal <b>Camera</b> app and point it at the alumnus’ QR, then tap the link that appears.</div></div>' +
+      '<h2>QR not working? Search</h2><div class="card"><input id="q" placeholder="Name, phone, email or roll no"><div class="res" id="res"></div></div>' +
+      '<a class="btn light" href="#" id="sw">Switch counter</a>';
+    var t = null;
+    document.getElementById('q').oninput = function () {
+      var q = this.value.trim(); clearTimeout(t); if (q.length < 2) { document.getElementById('res').innerHTML = ''; return; }
+      t = setTimeout(function () {
+        document.getElementById('res').innerHTML = '<p class="small">Searching…</p>';
+        post({ api: 'search', pin: v.pin, q: q }).then(function (r) {
+          var l = (r.list || []);
+          document.getElementById('res').innerHTML = l.length ? l.map(function (x) { return '<a href="../pass/?p=' + x.id + '">' + esc(x.name) + '<span>' + (x.year ? x.year + ' · ' : '') + x.people + ' ' + (x.people > 1 ? 'people' : 'person') + (x.reply ? '' : ' · no reply') + '</span></a>'; }).join('') : '<p class="small">No one found.</p>';
+        });
+      }, 400);
+    };
+    document.getElementById('sw').onclick = function (e) { e.preventDefault(); choose(); };
+  }
+  function dash() {
+    var v = load();
+    app.innerHTML = head + '<p class="sub">Live dashboard · loading…</p>';
+    function draw() {
+      post({ api: 'dash', pin: v.pin }).then(function (r) {
+        if (!r.ok) { app.innerHTML = head + '<p class="sub">' + esc(r.error) + '</p>'; return; }
+        var d = r.dash, M = ['Veg', 'Non-veg', 'Jain'], sum = function (o) { return M.reduce(function (a, m) { return a + (o[m] || 0); }, 0); };
+        var tile = function (n, l, hl) { return '<div class="tile' + (hl ? ' hl' : '') + '"><b>' + n + '</b><span>' + l + '</span></div>'; };
+        var rows = function (o) { var k = Object.keys(o); return k.length ? '<table>' + k.map(function (x) { return '<tr><td>' + esc(x) + '</td><td class="n">' + o[x] + '</td></tr>'; }).join('') + '</table>' : '<p class="small">Nothing yet.</p>'; };
+        var pct = d.people ? Math.round(100 * d.arrivedPeople / d.people) : 0;
+        app.innerHTML = head + '<p class="sub">Live dashboard · updated ' + esc(d.updated) + ' · refreshes every 30 s</p>' +
+          '<h2>Replies</h2><div class="tiles">' + tile(d.coming, 'Coming', 1) + tile(d.notComing, 'Not coming') + tile(d.noReply, 'No reply yet') + tile(d.onspot, 'On-spot') + '</div>' +
+          (d.pending ? '<div class="card" style="margin-top:10px;background:#fff1de"><b>' + d.pending + ' on-spot waiting for approval</b><div class="small">' + d.pendingList.map(esc).join('<br>') + '</div><div class="small" style="margin-top:6px">Tick “Approved” in the Families tab of the sheet – their pass is emailed automatically.</div></div>' : '') +
+          '<h2>People</h2><div class="tiles">' + tile(d.people, 'Expected (alumni + guests)', 1) + tile(d.guests, 'Guests') + tile(d.arrivedPeople, 'Arrived') + '</div>' +
+          '<div class="card" style="margin-top:10px"><div class="small">' + pct + '% arrived</div><div class="bar"><i style="width:' + pct + '%"></i></div></div>' +
+          '<h2>Rooms on campus</h2><div class="tiles">' + tile(d.rooms.Male, 'Men') + tile(d.rooms.Female, 'Women') + (d.rooms.Other ? tile(d.rooms.Other, 'Not specified') : '') + '</div>' +
+          '<h2>Gala Dinner – for the caterer</h2><div class="card"><table><tr><td></td><td class="n small">Expected</td><td class="n small">Served</td></tr>' +
+          M.map(function (m) { return '<tr><td>' + m + '</td><td class="n">' + d.plates[m] + '</td><td class="n">' + d.served[m] + '</td></tr>'; }).join('') +
+          '<tr><td><b>Total</b></td><td class="n">' + sum(d.plates) + '</td><td class="n">' + sum(d.served) + '</td></tr></table></div>' +
+          '<h2>Arrival times (people)</h2><div class="card">' + rows(d.arrivals) + '</div>' +
+          '<h2>Hallabol</h2><div class="card">' + rows(d.hallabol) + '</div>' +
+          '<h2>Latest</h2><div class="card"><table>' + (d.recent.length ? d.recent.map(function (x) { return '<tr><td class="small">' + esc(x.t) + '</td><td>' + esc(x.name) + '<div class="small">' + esc(x.where) + ' · ' + esc(x.what) + '</div></td></tr>'; }).join('') : '<tr><td class="small">Nothing yet.</td></tr>') + '</table></div>' +
+          '<p class="links" style="margin-top:22px"><a href="' + esc(r.sheet) + '" target="_blank">Open the sheet</a><a href="#" id="back">Back</a></p>';
+        document.getElementById('back').onclick = function (e) { e.preventDefault(); choose(); };
+      }).catch(function () {});
+    }
+    draw(); clearInterval(timer); timer = setInterval(draw, 30000);
+  }
+  var v = load();
+  if (!v || !v.pin) login();
+  else if (location.hash === '#switch' || !v.counter) choose();
+  else ready();
+})();
 </script>
 </body>
 </html>

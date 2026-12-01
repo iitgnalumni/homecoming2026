@@ -6,466 +6,150 @@
 <title>Homecoming 2026 · IIT Gandhinagar</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f2f2f7">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Homecoming">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:title" content="Homecoming 2026 · Your pass">
 <meta property="og:description" content="19–20 December · IIT Gandhinagar">
 <meta property="og:image" content="https://iitgnalumni.github.io/homecoming2026/pass/og.png">
 <link rel="preconnect" href="https://script.google.com">
-<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <style>
-:root{
-  --bg:#f2f2f7; --card:#fff; --text:#1c1c1e; --sec:#6e6e73; --ter:#aeaeb2; --sep:rgba(60,60,67,.14);
-  --navy:#13213a; --navy2:#1f3256; --gold:#b8924a; --gold2:#d9bd7f; --green:#248a3d; --red:#c4311f; --orange:#c76b00; --blue:#0a66d8;
-  --r:16px;
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --serif:"New York",ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
-}
+:root{--bg:#f2f2f7;--card:#fff;--text:#1c1c1e;--sec:#6e6e73;--sep:rgba(60,60,67,.14);--navy:#13213a;--gold:#b8924a;--green:#248a3d;--red:#c4311f;--orange:#c76b00;--blue:#0a66d8;
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:"New York",ui-serif,"Iowan Old Style",Georgia,serif;--mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-body{min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.wrap{max-width:440px;margin:0 auto;padding:22px 18px 56px}
-button,input,select{font:inherit;color:inherit}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:440px;margin:0 auto;padding:22px 18px 50px}
 a{color:var(--blue);text-decoration:none}
-
-/* header */
-.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sec);display:flex;align-items:center;gap:8px}
-.eyebrow i{display:inline-block;width:18px;height:1px;background:var(--gold)}
-h1{font-family:var(--serif);font-weight:600;font-size:31px;line-height:1.12;letter-spacing:-.01em;margin:10px 0 6px}
-.sub{color:var(--sec);font-size:15px;margin:0 0 22px}
-
-/* the pass */
-.pass{background:var(--card);border-radius:24px;overflow:hidden;position:relative;
-  box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 2px 4px rgba(15,27,45,.06),0 18px 40px -12px rgba(15,27,45,.28);
-  animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
-.ptop{background:radial-gradient(120% 140% at 100% 0%,#2a4270 0%,transparent 55%),linear-gradient(160deg,var(--navy2),var(--navy));color:#fff;padding:18px 20px 20px;position:relative}
-.ptop:after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(217,189,127,.55),transparent)}
-.prow{display:flex;align-items:center;gap:10px}
-.mono{width:34px;height:34px;border-radius:50%;border:1px solid rgba(217,189,127,.7);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:13px;font-weight:600;color:var(--gold2);letter-spacing:.02em;flex:none}
-.pname{white-space:nowrap;font-weight:600;font-size:16px;letter-spacing:-.01em;line-height:1.15}
-.pname small{display:block;font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:2px}
-.pill{margin-left:auto;font-size:11px;font-weight:600;letter-spacing:.02em;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.9);white-space:nowrap;display:flex;align-items:center;gap:6px}
-.pill b{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}
-.pill.on{background:rgba(52,199,89,.18);color:#b8f5c8}.pill.on b{background:#34c759;box-shadow:0 0 0 3px rgba(52,199,89,.25)}
-.pill.wait{background:rgba(255,159,10,.18);color:#ffd59a}.pill.wait b{background:#ff9f0a}
-.route{display:flex;align-items:flex-end;justify-content:space-between;margin-top:22px}
-.route .n{font-size:36px;font-weight:300;letter-spacing:-.02em;line-height:1}
-.route .l{font-size:10px;font-weight:600;letter-spacing:.16em;color:rgba(255,255,255,.55);margin-top:6px;text-transform:uppercase}
-.route .r{text-align:right}
-.route svg{flex:1;margin:0 12px 14px;height:16px;color:var(--gold2)}
-.pbody{padding:18px 20px 4px}
-.f{min-width:0}.f .k{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sec)}
-.f .v{font-size:17px;font-weight:600;margin-top:3px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.f .v.big{font-size:23px;letter-spacing:-.02em;white-space:normal}
-.grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;margin-top:16px}
-.veg{color:var(--green)}.non{color:var(--red)}
-.perf{position:relative;height:28px;margin:10px 0 0}
-.perf:before{content:"";position:absolute;left:22px;right:22px;top:50%;border-top:1.5px dashed #d8d8dd}
-.perf i{position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06)}
-.perf i:first-child{left:-13px}.perf i:last-child{right:-13px}
-.qr{padding:6px 20px 22px;text-align:center}
-.qrbox{display:inline-block;padding:12px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #ececf0}
-.qrbox svg{display:block;width:188px;height:188px}
-.code{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.32em;color:var(--text);margin-top:12px;padding-left:.32em}
-.cap{font-size:13px;color:var(--sec);margin-top:6px;line-height:1.4}
-.qrbox.dim svg{opacity:.18;filter:blur(1px)}
-
-/* grouped lists */
-.hdr{font-size:13px;color:var(--sec);text-transform:uppercase;letter-spacing:.04em;margin:28px 16px 7px}
-.group{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 .5px rgba(0,0,0,.04)}
-.row{display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 16px;position:relative;width:100%;background:none;border:0;text-align:left;color:var(--text)}
-.row+.row:before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
-.row.ic+.row:before,.row.ic:before{left:56px}
-.row .grow{flex:1;min-width:0}
-.row .t{font-size:16px}.row .s{font-size:13px;color:var(--sec);margin-top:1px}
-.row .val{color:var(--sec);font-size:16px}
-.chev{color:var(--ter);font-size:20px;font-weight:300;margin-left:4px}
-a.row:active,button.row:active{background:#e5e5ea}
-.ico{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
-.ico svg{width:17px;height:17px}
-.foot{font-size:13px;color:var(--sec);margin:8px 16px 0;line-height:1.45}
-
-/* segmented + stepper */
-.seg{display:flex;background:rgba(118,118,128,.12);border-radius:10px;padding:2px;width:100%}
-.seg button{flex:1;border:0;background:none;border-radius:8px;padding:9px 6px;font-size:14px;font-weight:600;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .2s,box-shadow .2s}
-.seg button.on{background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
-.dot{width:12px;height:12px;border:1.6px solid var(--green);border-radius:3px;position:relative;flex:none}
-.dot:after{content:"";position:absolute;left:2.4px;top:2.4px;width:4px;height:4px;border-radius:50%;background:var(--green)}
-.dot.n{border-color:var(--red)}.dot.n:after{border-radius:0;background:var(--red);clip-path:polygon(50% 0,100% 100%,0 100%);left:2px;top:2px;width:5px}
-.step{display:flex;align-items:center;background:rgba(118,118,128,.12);border-radius:9px}
-.step button{width:42px;height:32px;border:0;background:none;font-size:20px;font-weight:500;cursor:pointer;color:var(--text)}
-.step button:disabled{color:var(--ter)}
-.step span{min-width:26px;text-align:center;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
-.step i{width:.5px;height:18px;background:var(--sep)}
-
-/* buttons / form */
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:600;cursor:pointer;background:var(--navy);color:#fff;margin-top:22px;box-shadow:0 8px 20px -8px rgba(19,33,58,.6)}
-.btn:active{transform:scale(.99)}
-.btn.ghost{background:var(--card);color:var(--navy);box-shadow:0 0 0 .5px rgba(0,0,0,.08)}
-.btn[disabled]{opacity:.55}
-.fld{display:block;padding:10px 16px 11px;position:relative}
-.fld+.fld:before,.fld+.row:before,.row+.fld:before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
-.fld span{display:block;font-size:12px;color:var(--sec);margin-bottom:2px}
-.fld input{width:100%;border:0;outline:0;background:none;font-size:17px;padding:2px 0}
-.fld input::placeholder{color:var(--ter)}
-.err{color:var(--red);font-size:14px;margin:12px 16px 0;min-height:1em}
-.hp{position:absolute;left:-9999px;opacity:0;height:0}
-
-/* misc */
-.skel{background:linear-gradient(90deg,#e9e9ee 0%,#f6f6f9 50%,#e9e9ee 100%);background-size:200% 100%;animation:sh 1.2s infinite linear;border-radius:10px}
-@keyframes sh{to{background-position:-200% 0}}
-.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:rgba(28,28,30,.92);color:#fff;padding:11px 18px;border-radius:999px;font-size:15px;font-weight:500;display:flex;gap:8px;align-items:center;white-space:nowrap;transition:all .25s;pointer-events:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:9}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.empty{text-align:center;padding:60px 10px}
-.badge{width:64px;height:64px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;background:var(--card);box-shadow:0 8px 24px -8px rgba(15,27,45,.25)}
-.badge svg{width:30px;height:30px}
-.sign{text-align:center;color:var(--ter);font-size:12px;letter-spacing:.06em;margin-top:34px}
-.sign b{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:15px;color:var(--sec);letter-spacing:0;margin-bottom:2px}
-.conf{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:18px;padding:16px 18px;margin:0 0 18px;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 8px 24px -12px rgba(15,27,45,.25);animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
-.conf .ck{width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#e8f5ec}
-.conf .ck svg{width:24px;height:24px}
-.conf b{display:block;font-size:17px;letter-spacing:-.01em}.conf span{display:block;color:var(--sec);font-size:14px;margin-top:2px;line-height:1.4}
-.back{display:inline-flex;align-items:center;gap:4px;color:var(--blue);font-size:16px;margin:-6px 0 12px;background:none;border:0;padding:0;cursor:pointer}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{border:0;background:rgba(118,118,128,.12);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer;color:var(--text);transition:background .2s,color .2s}
-.chip.on{background:var(--navy);color:#fff}
-.chip.sm{padding:6px 10px;font-size:13px}
-.blk .chips:has(.sm){gap:6px}
-.blk{display:block;padding:14px 16px;position:relative}
-.blk+.blk:before,.row+.blk:before,.blk+.row:before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
-.blk .t{font-size:16px}.blk .s{font-size:13px;color:var(--sec);margin-top:1px}
-.gname{width:100%;border:0;outline:0;background:rgba(118,118,128,.08);border-radius:10px;padding:10px 12px;font-size:16px;margin-top:8px}
-.prog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sec);margin:8px 16px 0}
-.prog .bar{flex:1;height:4px;border-radius:2px;background:#e3e3e8;overflow:hidden}.prog .bar i{display:block;height:100%;background:var(--green);border-radius:2px;transition:width .3s}
-.fade{animation:fade .35s ease both}@keyframes fade{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sec)}
+h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.12;margin:8px 0 4px}
+.sub{color:var(--sec);font-size:15px;margin:0 0 20px}
+.card{background:var(--card);border-radius:22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(19,33,58,.08);overflow:hidden}
+.top{background:var(--navy);color:#fff;padding:18px 20px}
+.top .k{font-size:10px;letter-spacing:.2em;color:#d9bd7f;font-weight:600}
+.top .n{font-family:var(--serif);font-size:24px;margin-top:6px}
+.top .m{font-size:13px;opacity:.7;margin-top:2px}
+.qr{padding:22px;text-align:center;border-bottom:1.5px dashed var(--sep)}
+.qr svg{width:210px;height:210px}
+.code{font-family:var(--mono);letter-spacing:.2em;color:var(--sec);font-size:13px;margin-top:8px}
+.rows{padding:6px 20px 14px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--sep);font-size:15px}
+.row:last-child{border-bottom:0}.row span:first-child{color:var(--sec)}.row span:last-child{text-align:right}
+.chip{display:inline-block;padding:3px 9px;border-radius:99px;font-size:13px;font-weight:600}
+.ok{background:#e5f4ea;color:var(--green)}.warn{background:#fff1de;color:var(--orange)}.no{background:#fde8e5;color:var(--red)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:600 16px var(--sans);text-align:center;margin-top:12px;cursor:pointer}
+.b-green{background:var(--green);color:#fff}.b-navy{background:var(--navy);color:#fff}.b-light{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px var(--sep)}.b-wa{background:#25d366;color:#fff}
+.note{color:var(--sec);font-size:13px;text-align:center;margin-top:14px;line-height:1.5}
+.load{text-align:center;color:var(--sec);padding:80px 0}
+.spin{width:26px;height:26px;border:3px solid #d9d9de;border-top-color:var(--navy);border-radius:50%;animation:s 0.8s linear infinite;margin:0 auto 12px}@keyframes s{to{transform:rotate(360deg)}}
+/* volunteer screens */
+.vol{min-height:100vh;padding:20px 18px 40px;color:#fff;display:flex;flex-direction:column}
+.vol.g{background:#1f7a3a}.vol.r{background:#b3261e}.vol.o{background:#b86200}.vol.n{background:var(--navy)}
+.vol .where{font-size:12px;letter-spacing:.18em;font-weight:700;opacity:.8;text-transform:uppercase;display:flex;justify-content:space-between}
+.vol .big{font-size:34px;font-weight:800;line-height:1.1;margin:18px 0 6px}
+.vol .who{font-size:22px;font-weight:600;margin-top:10px}
+.vol .ppl{font-size:16px;opacity:.9;margin-top:4px;line-height:1.5}
+.plates{display:flex;gap:10px;margin:22px 0 6px}
+.plate{flex:1;background:rgba(255,255,255,.16);border-radius:16px;padding:14px 6px;text-align:center}
+.plate b{display:block;font-size:44px;line-height:1}.plate small{font-size:13px;font-weight:700;letter-spacing:.08em}
+.plate.z{opacity:.35}
+.vol .btn{font-size:20px;padding:20px}
+.vol .b-w{background:#fff;color:#1f7a3a}
+.vol .foot{margin-top:auto;padding-top:26px;font-size:14px;opacity:.85;text-align:center;line-height:1.6}
+.vol .foot a{color:#fff;text-decoration:underline}
 </style>
 </head>
 <body>
-<div class="wrap" id="app">
-  <div class="eyebrow"><i></i>IIT Gandhinagar · Alumni Relations</div>
-  <div class="skel" style="height:34px;width:72%;margin:14px 0 10px"></div>
-  <div class="skel" style="height:16px;width:48%;margin-bottom:24px"></div>
-  <div class="skel" style="height:430px;border-radius:24px"></div>
-</div>
-<div class="toast" id="toast"></div>
+<div id="app"><div class="load"><div class="spin"></div>Opening your pass…</div></div>
 <script src="qr.js"></script>
 <script>
 (function () {
-  'use strict';
   var API = 'https://script.google.com/macros/s/AKfycbz6yrBIFZ-q1KVqZTVjfxIZUhDS1V9a8cXxQsRqFp6qXWPO_7-auGIAE-ZAH5X6L3o_0w/exec';
-  var SCHEDULE = 'schedule.pdf';
+  var TEAM = '../team/';
   var app = document.getElementById('app');
-  var q = new URLSearchParams(location.search), PID = (q.get('p') || '').trim().toUpperCase(), RSVP = q.get('rsvp') || '';
-  var D = null, CONF = '';
-
-  /* ---------- helpers ---------- */
+  var q = new URLSearchParams(location.search), ID = (q.get('p') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  var vol = null; try { vol = JSON.parse(localStorage.getItem('hc:vol') || 'null'); } catch (e) {}
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function $(id) { return document.getElementById(id); }
-  function first(n) { return String(n || '').trim().split(/\s+/)[0] || ''; }
-  function initials(n) { return String(n || '').trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0] || ''; }).join('').toUpperCase(); }
-  var tt; function toast(t) { var e = $('toast'); e.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' + esc(t); e.className = 'toast show'; clearTimeout(tt); tt = setTimeout(function () { e.className = 'toast'; }, 1800); }
-  function get(params) {
-    var u = API + '?' + Object.keys(params).map(function (k) { return k + '=' + encodeURIComponent(params[k]); }).join('&');
-    return fetch(u, { redirect: 'follow' }).then(function (r) { return r.json(); });
-  }
-  function post(body) { return fetch(API, { method: 'POST', redirect: 'follow', body: JSON.stringify(body) }).then(function (r) { return r.json(); }); }
-  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
-  var ICON = {
-    plane: '<svg viewBox="0 0 120 16" fill="none"><path d="M2 8h92" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" opacity=".7"/><path d="M104 8l-9-5.5h-2.4l3.6 5.5H92l-2.2-2.2h-1.6l1.4 2.2-1.4 2.2h1.6L92 8h4.2l-3.6 5.5H95L104 8z" transform="translate(10 0)" fill="currentColor"/></svg>',
-    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
-    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
-    phone: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>',
-    share: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/></svg>',
-    down: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M5 21h14"/></svg>',
-    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="#248a3d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-    hour: '<svg viewBox="0 0 24 24" fill="none" stroke="#c76b00" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
-    q: '<svg viewBox="0 0 24 24" fill="none" stroke="#6e6e73" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></svg>'
-  };
-  function qrSvg(text) { var qr = qrcode(0, 'M'); qr.addData(text); qr.make(); return qr; }
-  function svgOf(qr) {
-    var n = qr.getModuleCount(), p = '';
+  function post(o) { return fetch(API, { method: 'POST', body: JSON.stringify(o) }).then(function (r) { return r.json(); }); }
+  function get(o) { return fetch(API + '?' + new URLSearchParams(o)).then(function (r) { return r.json(); }); }
+  function svg(text) {
+    var qr = qrcode(0, 'M'); qr.addData(text); qr.make(); var n = qr.getModuleCount(), p = '';
     for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) p += 'M' + c + ' ' + r + 'h1v1h-1z';
-    return '<svg viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges" role="img" aria-label="Pass QR code"><path d="' + p + '" fill="#13213a"/></svg>';
+    return '<svg viewBox="-2 -2 ' + (n + 4) + ' ' + (n + 4) + '" shape-rendering="crispEdges"><path d="' + p + '" fill="#13213a"/></svg>';
   }
+  function plates(p) { return '<div class="plates">' + ['Veg', 'Non-veg', 'Jain'].map(function (m) { return '<div class="plate' + (p[m] ? '' : ' z') + '"><b>' + (p[m] || 0) + '</b><small>' + m.toUpperCase() + '</small></div>'; }).join('') + '</div>'; }
+  function people(ps) {
+    return esc(ps.name) + (ps.guests.length ? ' <span style="opacity:.8">+ ' + ps.guests.length + ' guest' + (ps.guests.length > 1 ? 's' : '') + '</span>' : '') +
+      (ps.guests.length ? '<div class="ppl">' + ps.guests.map(function (g) { return esc(g.name) + (g.rel ? ' · ' + esc(g.rel) : ''); }).join('<br>') + '</div>' : '');
+  }
+  if (!ID) { app.innerHTML = '<div class="wrap"><h1>Homecoming 2026</h1><p class="sub">Please open the link from your email.</p></div>'; return; }
 
-  /* ---------- pass ---------- */
-  function shell(greet, sub) {
-    return '<div class="eyebrow"><i></i>IIT Gandhinagar · Alumni Relations</div><h1>' + greet + '</h1><p class="sub">' + sub + '</p>';
-  }
-  function passCard(d) {
-    var p = d.person, isG = p.type !== 'Alumni', st = d.status, active = !!d.checkedIn, pend = st === 'Pending';
-    var pill = pend ? '<span class="pill wait"><b></b>Awaiting approval</span>' : active ? '<span class="pill on"><b></b>Active</span>' : '<span class="pill"><b></b>Not active yet</span>';
-    var meal = d.meal ? '<span class="' + (/non/i.test(d.meal) ? 'non' : 'veg') + '">' + esc(d.meal) + '</span>' : '<span style="color:var(--ter)">—</span>';
-    var g = d.guests ? d.guests.length : 0;
-    var fields = isG
-      ? '<div class="f" style="grid-column:span 2"><div class="k">Guest of</div><div class="v">' + esc(p.guestOf || '') + '</div></div><div class="f"><div class="k">Plate</div><div class="v">' + meal + '</div></div>'
-      : '<div class="f"><div class="k">Gate</div><div class="v">Main</div></div><div class="f"><div class="k">Plate</div><div class="v">' + meal + '</div></div><div class="f"><div class="k">Guests</div><div class="v">' + (active ? g : (d.guestsExpected || 0)) + '</div></div>';
-    var cap = pend ? 'Our team is confirming your registration' : active ? 'Active since ' + esc(d.checkedIn) + ' · ' + esc(scanTo(d)) : 'Show this at the Registration Desk to activate';
-    return '<div class="pass">' +
-      '<div class="ptop"><div class="prow"><div class="mono">HC</div><div class="pname">' + esc(d.event) + '<small>' + (isG ? 'Guest pass' : 'Alumni pass') + '</small></div>' + pill + '</div>' +
-      '<div class="route"><div><div class="n">' + esc(isG ? 'IITGN' : (p.year || '—')) + '</div><div class="l">' + (isG ? 'Welcome to' : 'Class of') + '</div></div>' + ICON.plane + '<div class="r"><div class="n">2026</div><div class="l">Homecoming</div></div></div></div>' +
-      '<div class="pbody"><div class="f"><div class="k">' + (isG ? 'Guest' : 'Passenger') + '</div><div class="v big">' + esc(p.name) + '</div></div>' +
-      '<div class="grid">' + fields + '</div>' + (p.discipline && !isG ? '<div class="f" style="margin-top:14px"><div class="k">Discipline</div><div class="v" style="font-weight:500;font-size:15px">' + esc(p.discipline) + '</div></div>' : '') + '</div>' +
-      '<div class="perf"><i></i><i></i></div>' +
-      '<div class="qr"><div class="qrbox' + (pend ? ' dim' : '') + '" id="qr"></div><div class="code">' + esc(p.id) + '</div><div class="cap">' + cap + '</div></div></div>';
-  }
-  function scanTo(d) { var c = d.cfg && d.cfg.scanLine || ''; var m = c.match(/at the (.+)\.$/); return m ? 'show it at the ' + m[1] : 'keep it handy'; }
-
-  var RELS = ['Spouse', 'Child', 'Parent', 'Sibling', 'Friend'];
-  function rsvpBlock(d) {
-    var coming = d.rsvp === 'Coming', no = d.rsvp === 'Not coming', meals = d.meals || [], open = d.rsvpOpen !== false;
-    if (!open) {
-      var h0 = '<div class="hdr">Your RSVP</div><div class="group">' +
-        '<div class="row"><div class="grow t">Status</div><div class="val">' + (coming ? 'Coming' : no ? 'Can’t make it' : 'No reply') + '</div></div>' +
-        (coming && d.meal ? '<div class="row"><div class="grow t">Plate</div><div class="val">' + esc(d.meal) + '</div></div>' : '') +
-        (coming ? '<div class="row"><div class="grow t">Guests</div><div class="val">' + (d.guestsExpected || 0) + '</div></div>' : '') +
-        (coming && d.arrival ? '<div class="row"><div class="grow t">Arriving</div><div class="val">' + esc(d.arrival) + '</div></div>' : '') + '</div>';
-      return h0 + '<div class="foot">Confirmations closed' + (d.confirmBy ? ' on ' + esc(d.confirmBy) : '') + '. Need a change? Just write to us at <a href="mailto:alumnirelations@iitgn.ac.in">alumnirelations@iitgn.ac.in</a> – we’ll take care of it.</div>';
-    }
-    var h = '<div class="hdr">Your RSVP</div><div class="group"><div class="row"><div class="seg">' +
-      '<button class="' + (coming ? 'on' : '') + '" data-rsvp="yes">I’m coming</button><button class="' + (no ? 'on' : '') + '" data-rsvp="no">Can’t make it</button></div></div>';
-    if (coming) {
-      if (meals.length) h += '<div class="blk"><div class="t">Gala Dinner plate</div><div class="seg" style="margin-top:10px">' +
-        meals.map(function (m) { return '<button class="' + (d.meal === m ? 'on' : '') + '" data-meal="' + esc(m) + '"><span class="dot' + (/non/i.test(m) ? ' n' : '') + '"></span>' + esc(m) + '</button>'; }).join('') + '</div></div>';
-      var n = d.guestsExpected || 0, gi = d.guestInfo || [];
-      h += '<div class="row"><div class="grow"><div class="t">Guests</div><div class="s">Non-IITGN, coming with you</div></div><div class="step"><button data-g="-1"' + (n <= 0 ? ' disabled' : '') + ' aria-label="Fewer guests">−</button><i></i><span>' + n + '</span><i></i><button data-g="1"' + (n >= 6 ? ' disabled' : '') + ' aria-label="More guests">+</button></div></div>';
-      for (var i = 0; i < n; i++) {
-        var g = gi[i] || { name: '', rel: '' };
-        h += '<div class="blk"><div class="s">Guest ' + (i + 1) + '</div><input class="gname" data-gi="' + i + '" placeholder="Full name – it goes on their pass" value="' + esc(g.name) + '" autocomplete="off">' +
-          '<div class="chips">' + RELS.map(function (r) { return '<button class="chip sm' + (g.rel === r ? ' on' : '') + '" data-rel="' + i + '|' + r + '">' + r + '</button>'; }).join('') + '</div></div>';
-      }
-      if ((d.arrivals || []).length) h += '<div class="blk"><div class="t">When will you arrive?</div><div class="chips">' + d.arrivals.map(function (o) { return '<button class="chip' + (d.arrival === o ? ' on' : '') + '" data-arr="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div></div>';
-      if ((d.departures || []).length) h += '<div class="blk"><div class="t">When will you leave?</div><div class="chips">' + d.departures.map(function (o) { return '<button class="chip' + (d.departure === o ? ' on' : '') + '" data-dep="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div></div>';
-    }
-    h += '</div>';
-    if (coming) {
-      var steps = [!!d.meal || !meals.length, !(d.arrivals || []).length || !!d.arrival, !(d.departures || []).length || !!d.departure, (d.guestInfo || []).filter(function (g) { return g.name; }).length >= (d.guestsExpected || 0)];
-      var done = steps.filter(Boolean).length, all = done === steps.length;
-      h += '<div class="prog"><div class="bar"><i style="width:' + Math.round(done / steps.length * 100) + '%"></i></div>' + (all ? '<b style="color:var(--green)">All set ✓</b>' : done + ' of ' + steps.length + ' done') + '</div>';
-      h += '<div class="foot">' + (all ? 'Thank you – we have everything we need. Your room, your plate and your welcome will be ready.' : 'Saved as you tap. It helps us plan rooms, food and a warm welcome.') + (d.confirmBy ? ' You can change anything until ' + esc(d.confirmBy) + '.' : '') + '</div>';
-    } else h += '<div class="foot">' + (no ? 'Thank you for letting us know – we will miss you. Plans change? Tap “I’m coming”.' : 'One tap helps us plan your evening.' + (d.confirmBy ? ' Kindly reply by ' + esc(d.confirmBy) + '.' : '')) + '</div>';
-    return h;
-  }
-
-  function guestsBlock(d) {
-    if (!d.guests || !d.guests.length) return '';
-    var h = '<div class="hdr">Guest passes</div><div class="group">';
-    d.guests.forEach(function (g, i) {
-      h += '<div class="row"><div class="grow"><div class="t">' + esc(g.name) + '</div><div class="s">' + (g.checkedIn ? 'Checked in' : 'Not arrived yet') + '</div></div>' +
-        '<button class="seg" style="width:auto;padding:7px 12px;border:0;border-radius:999px;font-weight:600;font-size:14px;color:var(--blue);cursor:pointer;display:flex;gap:6px;align-items:center" data-share="' + i + '">' + ICON.share + 'Send</button></div>';
-    });
-    return h + '</div><div class="foot">Send each guest their own pass – they can arrive with you or on their own.</div>';
-  }
-
-  function weekendBlock(d) {
-    var c = d.cfg || {}, help = (c.help || [])[0];
-    var h = '<div class="hdr">The weekend</div><div class="group">' +
-      '<a class="row ic" href="' + SCHEDULE + '" target="_blank" rel="noopener"><div class="ico" style="background:#13213a">' + ICON.cal + '</div><div class="grow"><div class="t">Programme</div><div class="s">19–20 December · PDF</div></div><span class="chev">›</span></a>' +
-      '<div class="row ic"><div class="ico" style="background:#b8924a">' + ICON.pin + '</div><div class="grow"><div class="t">First stop</div><div class="s">' + esc(c.arrival || 'Registration Desk') + '</div></div></div>';
-    if (help) h += '<a class="row ic" href="tel:' + esc(String(help.phone || '').replace(/[^\d+]/g, '')) + '"><div class="ico" style="background:#248a3d">' + ICON.phone + '</div><div class="grow"><div class="t">Need anything?</div><div class="s">' + esc(help.name) + (help.phone ? ' · ' + esc(help.phone) : '') + '</div></div><span class="chev">›</span></a>';
-    return h + '</div>';
-  }
-
-  function renderPass(d) {
-    D = d; document.title = d.person.name + ' · ' + d.event;
-    var p = d.person, isG = p.type !== 'Alumni';
-    var greet = isG ? 'Welcome, ' + esc(first(p.name) === 'Guest' ? 'dear guest' : first(p.name)) + '.' : (d.checkedIn ? 'Welcome home, ' : 'See you soon, ') + esc(first(p.name)) + '.';
-    var sub = d.checkedIn ? 'You’re checked in. Enjoy every moment.' : '19–20 December 2026 · IIT Gandhinagar';
-    var h = shell(greet, sub);
-    if (CONF && d.askRsvp) h += '<div class="conf"><div class="ck">' + (CONF === 'no' ? ICON.q : ICON.ok) + '</div><div><b>' + (CONF === 'no' ? 'Thank you for letting us know.' : 'You’re confirmed, ' + esc(first(p.name)) + '.') + '</b><span>' +
-      (CONF === 'no' ? 'We’ll miss you. If plans change, just tap “I’m coming” below.' : (d.meal ? esc(d.meal) + ' plate saved. Bringing guests? Add them below – that’s all.' : 'Just pick your plate below and add any guests – that’s all.')) + '</span></div></div>';
-    h += passCard(d);
-    h += '<button class="btn ghost" id="save">' + ICON.down + 'Save pass to Photos</button>';
-    if (d.askRsvp) h += rsvpBlock(d);
-    h += guestsBlock(d) + weekendBlock(d);
-    h += '<div class="sign"><b>With love from IITGN</b>' + esc(d.team || 'Alumni Relations') + '</div>';
-    var y = window.scrollY; app.innerHTML = h; window.scrollTo(0, y);
-    $('qr').innerHTML = svgOf(qrSvg(d.link));
-    wire();
-  }
-
-  function wire() {
-    app.onclick = function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      if (b.id === 'save') return savePng();
-      if (b.dataset.rsvp) { CONF = ''; } if (b.dataset.rsvp) return send(b.dataset.rsvp === 'no' ? 'no' : (D.meal || 'yes'), null, b.dataset.rsvp === 'no' ? 'Noted – we’ll miss you' : 'See you there!');
-      if (b.dataset.meal) return send(b.dataset.meal, null, b.dataset.meal + ' plate saved');
-      if (b.dataset.g) { var n = Math.max(0, Math.min(6, (D.guestsExpected || 0) + (+b.dataset.g))); return send('guests', n, n + (n === 1 ? ' guest' : ' guests') + ' saved'); }
-      if (b.dataset.share) return shareGuest(D.guests[+b.dataset.share]);
-      if (b.dataset.arr) return send('arrival', b.dataset.arr, 'Arrival saved');
-      if (b.dataset.dep) return send('departure', b.dataset.dep, 'Departure saved');
-      if (b.dataset.rel) { var pr = b.dataset.rel.split('|'), gi = guestArr(); gi[+pr[0]].rel = pr[1]; return saveGuests(gi, true); }
+  /* ============ VOLUNTEER PHONE ============ */
+  if (vol && vol.pin && (vol.counter === 'desk' || vol.counter === 'gala')) {
+    var where = vol.counter === 'desk' ? 'Registration Desk' : 'Gala Dinner';
+    var shell = function (cls, inner) {
+      app.innerHTML = '<div class="vol ' + cls + '"><div class="where"><span>' + where + '</span><span>' + esc(vol.by || '') + '</span></div>' + inner +
+        '<div class="foot">Scan the next QR with your camera.<br><a href="' + TEAM + '">Search by name</a> · <a href="' + TEAM + '#switch">Switch counter</a></div></div>';
     };
-    app.onchange = function (e) { var t = e.target; if (t.dataset && t.dataset.gi != null) { var gi = guestArr(); gi[+t.dataset.gi].name = t.value.trim(); saveGuests(gi, false); } };
-  }
-  function guestArr() { var a = (D.guestInfo || []).map(function (g) { return { name: g.name, rel: g.rel }; }); while (a.length < (D.guestsExpected || 0)) a.push({ name: '', rel: '' }); return a; }
-  function saveGuests(gi, redraw) {
-    D.guestInfo = gi; store('hc:' + PID, D); if (redraw) renderPass(D);
-    get({ api: 'rsvp', p: PID, c: 'guestinfo', n: JSON.stringify(gi.filter(function (g) { return g.name; })) }).then(function (r) {
-      if (!r || !r.ok) throw 0; toast('Guest saved');
-      // no redraw while typing, so the next field keeps focus
-    }).catch(function () { toast('Couldn’t save – please try again'); });
-  }
-  function send(c, n, msg) {
-    var prev = JSON.parse(JSON.stringify(D));
-    if (c === 'no') D.rsvp = 'Not coming'; else if (c === 'guests') D.guestsExpected = n; else if (c === 'arrival') D.arrival = n; else if (c === 'departure') D.departure = n; else { D.rsvp = 'Coming'; if (c !== 'yes') D.meal = c; }
-    renderPass(D); store('hc:' + PID, D);   // instant, optimistic
-    var params = { api: 'rsvp', p: PID, c: c }; if (n != null) params.n = n;
-    var y0 = window.scrollY; window.scrollTo(0, y0);
-    get(params).then(function (r) {
-      if (!r || (!r.ok && !r.closed)) throw 0;
-      if (r.closed) { D.rsvpOpen = false; renderPass(D); toast('Confirmations have closed'); return; }
-      var keepNames = D.guestInfo;
-      D.rsvp = r.rsvp; D.meal = r.meal; D.guestsExpected = r.guests; D.arrival = r.arrival; D.departure = r.departure;
-      D.guestInfo = (r.guestInfo && r.guestInfo.length >= (keepNames || []).filter(function (g) { return g.name; }).length) ? r.guestInfo : keepNames;
-      var y = window.scrollY; renderPass(D); window.scrollTo(0, y); store('hc:' + PID, D); toast(msg);
-    }).catch(function () { D = prev; renderPass(D); toast('Couldn’t save – please try again'); });
-  }
-  function shareGuest(g) {
-    var text = 'Your pass for ' + D.event + ' at IIT Gandhinagar 🎟️';
-    if (navigator.share) navigator.share({ title: D.event, text: text, url: g.link }).catch(function () { });
-    else location.href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + g.link);
-  }
-  function savePng() {
-    var d = D, qr = qrSvg(d.link), n = qr.getModuleCount(), W = 1080, H = 1440, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    var x = cv.getContext('2d'), f = '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif', serif = 'Georgia,serif';
-    x.fillStyle = '#f2f2f7'; x.fillRect(0, 0, W, H);
-    function rr(X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
-    rr(80, 80, 920, 1280, 56); x.fillStyle = '#fff'; x.fill();
-    x.save(); rr(80, 80, 920, 380, 56); x.clip(); var gr = x.createLinearGradient(80, 80, 1000, 460); gr.addColorStop(0, '#1f3256'); gr.addColorStop(1, '#13213a'); x.fillStyle = gr; x.fillRect(80, 80, 920, 420); x.restore();
-    x.fillStyle = '#d9bd7f'; x.font = '600 26px ' + f; x.fillText('IIT GANDHINAGAR · ALUMNI RELATIONS', 140, 170);
-    x.fillStyle = '#fff'; x.font = '600 64px ' + serif; x.fillText(d.event, 140, 260);
-    x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '500 30px ' + f; x.fillText('19–20 December 2026 · ' + (d.person.type === 'Alumni' ? 'Alumni pass' : 'Guest pass'), 140, 320);
-    x.fillStyle = '#6e6e73'; x.font = '600 24px ' + f; x.fillText(d.person.type === 'Alumni' ? 'PASSENGER' : 'GUEST', 140, 540);
-    x.fillStyle = '#1c1c1e'; x.font = '700 54px ' + f; x.fillText(d.person.name, 140, 605);
-    x.fillStyle = '#6e6e73'; x.font = '500 30px ' + f; x.fillText(d.person.type === 'Alumni' ? 'Class of ' + (d.person.year || '') + (d.meal ? '  ·  ' + d.meal + ' plate' : '') : 'Guest of ' + (d.person.guestOf || ''), 140, 655);
-    var s = 520, cell = s / n, ox = (W - s) / 2, oy = 730; x.fillStyle = '#13213a';
-    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) x.fillRect(ox + c * cell, oy + r * cell, cell + .5, cell + .5);
-    x.textAlign = 'center'; x.fillStyle = '#1c1c1e'; x.font = '700 40px Menlo,Consolas,monospace'; x.fillText(d.person.id.split('').join(' '), W / 2, 1320);
-    var a = document.createElement('a'); a.download = 'Homecoming-2026-pass-' + first(d.person.name) + '.png'; a.href = cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
-    toast('Pass saved');
-  }
-
-  function notFound(msg) {
-    app.innerHTML = shell('We couldn’t open this pass.', msg || 'The link may be incomplete.') +
-      '<div class="group fade"><div class="row ic"><div class="ico" style="background:#e5e5ea">' + ICON.q + '</div><div class="grow"><div class="t">Just tell us your name</div><div class="s">At the Registration Desk we’ll find you in seconds.</div></div></div></div>' +
-      '<div class="sign"><b>With love from IITGN</b>Alumni Relations</div>';
-  }
-
-  function loadPass() {
-    var cached = store('hc:' + PID);
-    if (cached && cached.person && !RSVP) renderPass(cached);   // instant from last visit, then refresh
-    var go = function () {
-      return get({ api: 'pass', p: PID }).then(function (d) {
-        if (d.error) throw new Error(d.error);
-        if (d.notFound) return notFound();
-        if (d.replaced) return notFound('A newer pass was sent to you – please use the latest email.');
-        d.team = d.team || (d.cfg && d.cfg.team);
-        store('hc:' + PID, d); renderPass(d);
-        if (RSVP && d.askRsvp) {
-          var c = /^no$/i.test(RSVP) ? 'no' : RSVP;
-          history.replaceState(null, '', location.pathname + '?p=' + PID);
-          RSVP = ''; CONF = c === 'no' ? 'no' : 'yes'; send(c, null, c === 'no' ? 'Noted – we’ll miss you' : 'Thank you – see you there!');
-        }
-      });
-    };
-    go().catch(function () { setTimeout(function () { go().catch(function () { if (!D) notFound('Please check your connection and try again.'); }); }, 1200); });
-  }
-
-  /* ---------- start screen: find my pass first, register only if new ---------- */
-  function renderHome(cfg) {
-    document.title = cfg.event || 'Homecoming 2026';
-    app.innerHTML = shell(esc(cfg.event || 'Homecoming 2026') + '.', '19–20 December 2026 · IIT Gandhinagar') +
-      '<div class="group fade">' +
-      '<button class="row ic" data-go="find"><div class="ico" style="background:#13213a">' + ICON.ok.replace('#248a3d', '#fff') + '</div><div class="grow"><div class="t">I’ve already registered</div><div class="s">Get my pass – no forms</div></div><span class="chev">›</span></button>' +
-      '<button class="row ic" data-go="reg"><div class="ico" style="background:#b8924a">' + ICON.pin + '</div><div class="grow"><div class="t">I haven’t registered yet</div><div class="s">' + (cfg.open === false ? 'Please meet the team at the desk' : 'On-spot registration · 30 seconds') + '</div></div><span class="chev">›</span></button></div>' +
-      '<div class="foot">Your pass link is also in the email we sent you – just open it.</div>' +
-      '<div class="sign"><b>With love from IITGN</b>' + esc(cfg.team || 'Alumni Relations') + '</div>';
-    app.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.go === 'find') renderFind(cfg); if (b.dataset.go === 'reg') renderRegister(cfg); };
-  }
-  function renderFind(cfg) {
-    app.innerHTML = '<button class="back" data-home="1">‹ Back</button>' + shell('Find my pass.', 'Type the email or phone number you registered with. We’ll send your pass to your registered email.') +
-      '<div class="group"><label class="fld"><span>Email or phone</span><input id="fq" type="text" inputmode="email" autocomplete="email" placeholder="you@example.com or 98xxxxxxxx"></label></div>' +
-      '<div class="err" id="err"></div><button class="btn" id="fgo">Send my pass</button>' +
-      '<div class="foot" style="text-align:center;margin-top:14px">At the event? Just tell your name at the Registration Desk.</div>';
-    setTimeout(function () { var i = $('fq'); if (i) i.focus(); }, 50);
-    app.onclick = function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.home) return renderHome(cfg);
-      if (b.dataset.go === 'reg') return renderRegister(cfg);
-      if (b.id !== 'fgo') return;
-      var v = $('fq').value.trim(); if (!v) { $('err').textContent = 'Please type your email or phone.'; return; }
-      b.disabled = true; b.textContent = 'Finding you…'; $('err').textContent = '';
-      post({ api: 'find', q: v }).then(function (r) {
-        if (r.error) throw new Error(r.error);
-        if (r.found) {
-          app.innerHTML = '<button class="back" data-home="1">‹ Back</button>' + shell('Found you.', 'Your pass is on its way.') +
-            '<div class="conf"><div class="ck">' + ICON.ok + '</div><div><b>Sent to ' + esc(r.masked) + '</b><span>Open the email and tap “Open pass”. It can take a minute – do check Promotions too.</span></div></div>';
-        } else {
-          app.innerHTML = '<button class="back" data-home="1">‹ Back</button>' + shell('We couldn’t find that.', 'Try the other email or number you may have used.') +
-            '<div class="group"><button class="row ic" data-go="reg"><div class="ico" style="background:#b8924a">' + ICON.pin + '</div><div class="grow"><div class="t">Register on the spot</div><div class="s">30 seconds</div></div><span class="chev">›</span></button></div>';
-        }
-      }).catch(function (e) { b.disabled = false; b.textContent = 'Send my pass'; $('err').textContent = String(e.message || 'Please try again.'); });
-    };
-  }
-
-  /* ---------- on-spot registration ---------- */
-  function renderRegister(cfg) {
-    document.title = 'Register · ' + (cfg.event || 'Homecoming 2026');
-    if (!cfg.open) {
-      app.onclick = function (e) { if (e.target.closest('[data-home]')) renderHome(cfg); };
-      app.innerHTML = '<button class="back" data-home="1">‹ Back</button>' + shell('Registration is closed.', 'Please meet the Alumni Relations team at the Registration Desk – they’ll take care of you.') + '<div class="sign"><b>With love from IITGN</b>Alumni Relations</div>';
-      return;
+    var fail = function (msg) { shell('r', '<div class="big">' + esc(msg) + '</div><div class="ppl">Please call the Alumni Relations team.</div>'); };
+    shell('n', '<div class="big">Checking…</div>');
+    if (vol.counter === 'desk') {
+      post({ api: 'scan', pin: vol.pin, p: ID }).then(function (r) {
+        if (!r.ok) { if (r.badPin) localStorage.removeItem('hc:vol'); return fail(r.error); }
+        var ps = r.pass;
+        if (ps.source === 'On-spot' && !ps.approved) return shell('o', '<div class="big">Waiting for approval</div><div class="who">' + people(ps) + '</div><div class="ppl">Send them to the Alumni Relations table.</div>');
+        if (ps.arrived) return shell('o', '<div class="big">Already checked in</div><div class="who">' + people(ps) + '</div><div class="ppl">at ' + esc(ps.arrived) + '</div>' + plates(ps.plates));
+        shell('n', '<div class="big">' + (ps.reply === 'Coming' ? 'Welcome!' : 'Not confirmed yet') + '</div><div class="who">' + people(ps) + '</div>' +
+          (ps.year ? '<div class="ppl">Class of ' + esc(ps.year) + '</div>' : '') + plates(ps.plates) +
+          (ps.reply !== 'Coming' ? '<div class="ppl">No plates chosen – please ask and tell the team.</div>' : '') +
+          '<button class="btn b-w" id="go">✓ Welcome in (' + ps.people + ')</button>');
+        document.getElementById('go').onclick = function () {
+          this.disabled = true; this.textContent = 'Saving…';
+          post({ api: 'desk', pin: vol.pin, p: ID, by: vol.by }).then(function (d) {
+            if (!d.ok) return fail(d.error);
+            shell('g', '<div class="big">✓ Welcome home, ' + esc(d.pass.first) + '!</div><div class="who">' + d.pass.people + ' ' + (d.pass.people > 1 ? 'people' : 'person') + ' checked in</div>' + plates(d.pass.plates) +
+              '<div class="ppl">' + (d.mailed ? 'Welcome email sent.' : '') + ' Hand over ' + d.pass.people + ' welcome kit' + (d.pass.people > 1 ? 's' : '') + '.</div>');
+          }).catch(function () { fail('No internet – try again'); });
+        };
+      }).catch(function () { fail('No internet – try again'); });
+    } else {
+      post({ api: 'gala', pin: vol.pin, p: ID, by: vol.by }).then(function (r) {
+        if (!r.ok) { if (r.badPin) localStorage.removeItem('hc:vol'); return fail(r.error); }
+        var ps = r.pass;
+        if (r.already) return shell('r', '<div class="big">✕ Already served</div><div class="who">' + people(ps) + '</div><div class="ppl">at ' + esc(ps.served) + '</div>' + plates(ps.plates));
+        if (r.notArrived) return shell('o', '<div class="big">Not checked in</div><div class="who">' + people(ps) + '</div><div class="ppl">They did not pass the Registration Desk. Please call the team – a team member can scan it to let them in.</div>');
+        shell('g', '<div class="big">✓ Serve</div><div class="who">' + people(ps) + '</div>' + plates(ps.plates));
+      }).catch(function () { fail('No internet – try again'); });
     }
-    var meals = cfg.meals || [], sel = '';
-    var fld = function (id, label, type, ph, extra) { return '<label class="fld"><span>' + label + '</span><input id="' + id + '" type="' + type + '" placeholder="' + ph + '" ' + (extra || '') + '></label>'; };
-    app.innerHTML = '<button class="back" data-home="1">‹ Back</button>' + shell('Join us at ' + esc(cfg.event || 'Homecoming') + '.', 'Five quick details. Your pass appears right away.') +
-      '<div class="hdr">About you</div><div class="group">' +
-      fld('name', 'Full name', 'text', 'As on your IITGN records', 'autocomplete="name"') +
-      fld('email', 'Email', 'email', 'you@example.com', 'autocomplete="email" inputmode="email"') +
-      fld('phone', 'Phone (WhatsApp)', 'tel', '+91', 'autocomplete="tel" inputmode="tel"') +
-      fld('roll', 'IITGN roll number', 'text', 'e.g. 16110050', 'autocapitalize="characters" autocomplete="off"') + '</div>' +
-      (meals.length ? '<div class="hdr">Gala Dinner plate</div><div class="group"><div class="row"><div class="seg" id="mseg">' + meals.map(function (m) { return '<button data-m="' + esc(m) + '"><span class="dot' + (/non/i.test(m) ? ' n' : '') + '"></span>' + esc(m) + '</button>'; }).join('') + '</div></div></div>' : '') +
-      '<input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-      '<div class="err" id="err"></div><button class="btn" id="go">Register</button>' +
-      '<div class="foot" style="text-align:center;margin-top:14px">Bringing guests? Tell the volunteer at the Registration Desk – their passes are made there.</div>' +
-      '<div class="sign"><b>With love from IITGN</b>' + esc(cfg.team || 'Alumni Relations') + '</div>';
-    app.onclick = function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.m) { sel = b.dataset.m; [].forEach.call($('mseg').children, function (x) { x.className = x === b ? 'on' : ''; }); }
-      if (b.id === 'go') submit();
-      if (b.dataset.home) renderHome(cfg);
-    };
-    function submit() {
-      var f = { api: 'register', meal: sel, website: $('website').value };
-      ['name', 'email', 'phone', 'roll'].forEach(function (k) { f[k] = $(k).value.trim(); });
-      var miss = !f.name ? 'your name' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email) ? 'a valid email' : !f.phone ? 'your phone' : !f.roll ? 'your roll number' : (meals.length && !sel) ? 'your Gala Dinner plate' : '';
-      if (miss) { $('err').textContent = 'Please add ' + miss + '.'; return; }
-      var b = $('go'); b.disabled = true; b.textContent = 'Registering…'; $('err').textContent = '';
-      post(f).then(function (r) {
-        if (r.error) throw new Error(r.error);
-        if (r.existing) {
-          app.innerHTML = shell('Welcome back, ' + esc(first(f.name)) + '.', 'You’re already registered.') + '<div class="group fade"><div class="row ic"><div class="ico" style="background:#e8f5ec">' + ICON.ok + '</div><div class="grow"><div class="t">' + (r.emailed ? 'We’ve sent your pass to your email again' : 'Your pass is with the team') + '</div><div class="s">Or just tell your name at the Registration Desk.</div></div></div></div>';
-          return;
-        }
-        app.innerHTML = shell(r.pending ? 'Almost there, ' + esc(first(f.name)) + '.' : 'You’re on the list, ' + esc(first(f.name)) + '.', r.pending ? 'Our team will confirm your registration in a moment.' : 'Your pass is ready.') +
-          '<div class="group fade"><div class="row ic"><div class="ico" style="background:' + (r.pending ? '#fff3e0' : '#e8f5ec') + '">' + (r.pending ? ICON.hour : ICON.ok) + '</div><div class="grow"><div class="t">' + (r.pending ? 'Please meet the team at the Registration Desk' : 'Show your pass at the Registration Desk') + '</div><div class="s">' + (r.emailed ? 'We’ve also emailed it to you.' : 'Keep this page or save your pass.') + '</div></div></div></div>' +
-          '<a class="btn" href="' + esc(r.link) + '">Open my pass</a>';
-      }).catch(function (e) { b.disabled = false; b.textContent = 'Register'; $('err').textContent = String(e.message || 'Could not register – please try again.'); });
-    }
+    return;
   }
 
-  if (PID) loadPass();
-  else {
-    // show the form instantly; quietly confirm with the server that registration is still open
-    var DEF = { event: 'Homecoming 2026', team: 'Alumni Relations', meals: ['Veg', 'Non-veg'], open: true };
-    var prev = store('hc:cfg') || DEF; renderHome(prev);
-    get({ api: 'cfg' }).then(function (c) { store('hc:cfg', c); if (c.open !== prev.open && !$('name') && !$('fq')) renderHome(c); }).catch(function () { });
+  /* ============ ALUMNUS ============ */
+  var cache = null; try { cache = JSON.parse(localStorage.getItem('hc:' + ID) || 'null'); } catch (e) {}
+  function draw(r) {
+    var ps = r.pass, status;
+    if (ps.served) status = '<span class="chip ok">Gala ✓</span>';
+    else if (ps.arrived) status = '<span class="chip ok">Checked in ✓</span>';
+    else if (ps.reply === 'Coming') status = '<span class="chip ok">Confirmed</span>';
+    else if (ps.reply === 'Not coming') status = '<span class="chip no">Not coming</span>';
+    else status = '<span class="chip warn">Please confirm</span>';
+    var pl = ['Veg', 'Non-veg', 'Jain'].filter(function (m) { return ps.plates[m]; }).map(function (m) { return ps.plates[m] + ' ' + m; }).join(' · ');
+    var h = '<div class="wrap"><div class="eyebrow">IIT Gandhinagar · Alumni Relations</div><h1>' + esc(r.event) + '</h1><p class="sub">' + esc(r.dates) + '</p>' +
+      '<div class="card"><div class="top"><div class="k">YOUR PASS' + (ps.people > 1 ? ' · FOR ' + ps.people + ' PEOPLE' : '') + '</div><div class="n">' + esc(ps.name) + '</div><div class="m">' + (ps.year ? 'Class of ' + esc(ps.year) : '') + '</div></div>' +
+      '<div class="qr">' + svg(location.href.split('#')[0]) + '<div class="code">' + esc(ps.id) + '</div></div><div class="rows">' +
+      '<div class="row"><span>Status</span><span>' + status + '</span></div>' +
+      (ps.guests.length ? '<div class="row"><span>Guests</span><span>' + ps.guests.map(function (g) { return esc(g.name); }).join('<br>') + '</span></div>' : '') +
+      (pl ? '<div class="row"><span>Gala plates</span><span>' + esc(pl) + '</span></div>' : '') +
+      (ps.staying ? '<div class="row"><span>Room on campus</span><span>Yes</span></div>' : '') + '</div></div>';
+    if (r.yes) h += '<a class="btn b-green" href="' + esc(r.yes) + '">Confirm my place</a>';
+    if (r.whatsapp) h += '<a class="btn b-wa" href="' + esc(r.whatsapp) + '">WhatsApp group</a>';
+    if (r.editLink) h += '<a class="btn b-light" href="' + esc(r.editLink) + '">Change my answers</a>';
+    h += '<a class="btn b-light" href="schedule.pdf">The programme</a>' +
+      '<p class="note">One QR for your whole family. Show it at the Registration Desk and at the Gala Dinner.<br>Tip: take a screenshot.</p></div>';
+    app.innerHTML = h;
   }
+  if (cache) draw(cache);
+  get({ api: 'pass', p: ID }).then(function (r) {
+    if (!r.ok) { if (!cache) app.innerHTML = '<div class="wrap"><h1>Pass not found</h1><p class="sub">Please open the link from your email, or contact Alumni Relations.</p></div>'; return; }
+    try { localStorage.setItem('hc:' + ID, JSON.stringify(r)); } catch (e) {}
+    draw(r);
+  }).catch(function () { if (!cache) app.innerHTML = '<div class="wrap"><h1>No internet</h1><p class="sub">Please try again in a moment.</p></div>'; });
 })();
 </script>
 </body>
