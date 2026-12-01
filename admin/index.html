@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Homecoming 2026 · Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f2f2f7">
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--text:#1c1c1e;--sec:#6e6e73;--sep:rgba(60,60,67,.14);--navy:#13213a;--gold:#b8924a;--green:#248a3d;--red:#c4311f;--orange:#c76b00;--blue:#0a66d8;
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:"New York",ui-serif,Georgia,serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sec)}
+h1{font-family:var(--serif);font-weight:600;font-size:28px;margin:8px 0 2px}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:30px 0 10px}
+.sub{color:var(--sec);font-size:14px;margin:0 0 16px}
+.card{background:var(--card);border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(19,33,58,.06);padding:16px 18px;margin-bottom:10px}
+input,textarea,select{width:100%;font:15px var(--sans);padding:11px 12px;border-radius:10px;border:1px solid var(--sep);background:#fff;outline:none}
+input:focus,textarea:focus{border-color:var(--navy)}
+textarea{min-height:150px;font:13px ui-monospace,Menlo,Consolas,monospace}
+.btn{display:inline-block;border:0;border-radius:12px;padding:11px 16px;font:600 15px var(--sans);cursor:pointer;color:#fff;background:var(--navy);text-decoration:none}
+.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.light{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px var(--sep)}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.tile{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tile b{display:block;font-size:30px;font-weight:700;color:var(--navy);line-height:1.1}.tile span{font-size:13px;color:var(--sec)}
+.banner{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px;line-height:1.5}
+.b-test{background:#fff6d8;color:#7a5c17;border:1px solid #e8d49a}.b-live{background:#e5f4ea;color:#1d6b33;border:1px solid #bfe3ca}
+.step{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--sep)}
+.step:last-child{border-bottom:0}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#f3e6c4;font:700 14px/30px var(--sans);text-align:center}
+.num.done{background:var(--green);color:#fff}
+.step .t{font-weight:600;font-size:16px}.step .d{color:var(--sec);font-size:14px;margin:3px 0 8px;line-height:1.45}
+.msg{font-size:14px;margin-top:8px;white-space:pre-wrap}.ok{color:var(--green)}.err{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--sec);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--sep)}
+td{padding:9px 6px;border-bottom:1px solid var(--sep);vertical-align:top}
+.chip{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.c-ok{background:#e5f4ea;color:var(--green)}.c-no{background:#fde8e5;color:var(--red)}.c-w{background:#fff1de;color:var(--orange)}.c-g{background:#eef0f4;color:var(--sec)}
+.set{display:grid;grid-template-columns:200px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--sep)}
+.set label{font-size:14px;font-weight:600}
+@media(max-width:640px){.set{grid-template-columns:1fr}.hide-m{display:none}}
+.small{font-size:13px;color:var(--sec)}
+a{color:var(--blue)}
+.danger{border:1px solid #f1c4bd}
+.progress{height:8px;background:#e9e9ee;border-radius:9px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:var(--green);width:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbz6yrBIFZ-q1KVqZTVjfxIZUhDS1V9a8cXxQsRqFp6qXWPO_7-auGIAE-ZAH5X6L3o_0w/exec';
+  var app = document.getElementById('app'), PIN = '', ST = null, PEOPLE = [];
+  try { PIN = sessionStorage.getItem('hc:admin') || localStorage.getItem('hc:admin') || ''; } catch (e) {}
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function call(o) { o.pin = PIN; return fetch(API, { method: 'POST', body: JSON.stringify(o) }).then(function (r) { return r.json(); }); }
+  function $(id) { return document.getElementById(id); }
+  function say(id, text, ok) { var el = $(id); if (el) { el.className = 'msg ' + (ok ? 'ok' : 'err'); el.textContent = text; } }
+  var head = '<div class="eyebrow">IIT Gandhinagar · Alumni Relations</div><h1>Homecoming 2026 · Admin</h1>';
+
+  function login(err) {
+    app.innerHTML = head + '<p class="sub">For the Alumni Relations team only.</p><div class="card" style="max-width:420px">' +
+      '<input id="pin" type="password" placeholder="Admin PIN" autocomplete="off"><label class="small" style="display:block;margin:10px 0"><input type="checkbox" id="keep" style="width:auto"> Remember on this computer</label>' +
+      '<button class="btn" id="go">Open</button><div class="msg err">' + esc(err || '') + '</div></div>';
+    $('pin').onkeydown = function (e) { if (e.key === 'Enter') $('go').click(); };
+    $('go').onclick = function () {
+      PIN = $('pin').value.trim(); this.disabled = true; this.textContent = 'Checking…';
+      call({ api: 'admin.login' }).then(function (r) {
+        if (!r.ok) return login(r.error);
+        try { sessionStorage.setItem('hc:admin', PIN); if ($('keep').checked) localStorage.setItem('hc:admin', PIN); } catch (e) {}
+        load();
+      }).catch(function () { login('No internet – try again.'); });
+    };
+  }
+  function logout() { try { sessionStorage.removeItem('hc:admin'); localStorage.removeItem('hc:admin'); } catch (e) {} PIN = ''; login(); }
+
+  function load() {
+    app.innerHTML = head + '<p class="sub">Loading…</p>';
+    Promise.all([call({ api: 'admin.status' }), call({ api: 'admin.people' })]).then(function (r) {
+      if (!r[0].ok) return r[0].badPin ? (logout(), login(r[0].error)) : (app.innerHTML = head + '<p class="err">' + esc(r[0].error) + '</p>');
+      ST = r[0]; PEOPLE = r[1].people || []; draw();
+    }).catch(function () { app.innerHTML = head + '<p class="err">No internet – <a href="#" onclick="location.reload()">try again</a>.</p>'; });
+  }
+
+  function draw() {
+    var d = ST.dash, c = ST.counts, s = ST.settings, M = ['Veg', 'Non-veg', 'Jain'];
+    var tile = function (n, l) { return '<div class="tile"><b>' + n + '</b><span>' + l + '</span></div>'; };
+    var h = head + '<p class="sub">' + esc(ST.sheetName) + ' · <a href="' + esc(ST.sheet) + '" target="_blank">open the sheet</a> · <a href="#" id="refresh">refresh</a> · <a href="#" id="out">sign out</a></p>';
+    h += ST.testMode
+      ? '<div class="banner b-test"><b>TEST MODE is ON</b> – emails go only to ' + esc(ST.testEmail) + (ST.testers.length ? ' (and ' + esc(ST.testers.join(', ')) + ')' : '') + '. No alumnus receives anything.</div>'
+      : '<div class="banner b-live"><b>LIVE</b> – emails go to the alumni themselves.</div>';
+    h += '<div class="tiles">' + tile(d.total, 'In the list') + tile(c.invited, 'Invited') + tile(d.coming, 'Coming') + tile(d.notComing, 'Not coming') + tile(d.noReply, 'No reply yet') + tile(d.people, 'People expected') + '</div>';
+
+    // ---- the steps ----
+    h += '<h2>Step by step</h2><div class="card">';
+    h += step(1, d.total > 0, 'Paste the final alumni list', 'In your Excel / Google Sheet, select the whole list <b>including the heading row</b> (Name, Email, Phone, Roll No, Year…), copy, and paste below. Pasting again later only adds new people – nobody is added twice.',
+      '<textarea id="paste" placeholder="Paste here (Ctrl+V)"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="doPaste">Add these alumni</button></div><div id="mPaste" class="msg"></div>' +
+      (ST.testMode && d.total > 0 ? '<div class="small" style="margin-top:8px">Still holding test people? Use “Start fresh” at the bottom first.</div>' : ''));
+    h += step(2, !!(s['WhatsApp group link'] && !/^\[to fill\]/i.test(s['Hostel – men'] || '[')), 'Check the details', 'WhatsApp group link, map, hostels and caretakers, volunteers – they appear in the “You’re confirmed” email. Edit them in <a href="#settings">Settings</a> below.', '');
+    h += step(3, false, 'See the emails yourself', 'Sends one sample to ' + esc(ST.testEmail) + ' using the first person in the list.',
+      '<div class="row"><button class="btn light" data-test="invite">Sample invitation</button><button class="btn light" data-test="confirmed">Sample “You’re confirmed”</button><button class="btn light" data-test="reminder">Sample reminder</button></div><div id="mTest" class="msg"></div>');
+    h += step(4, !ST.testMode, 'Go live', ST.testMode ? 'Turn Test mode OFF so emails reach the alumni. Do this only when steps 1–3 look right.' : 'Test mode is OFF – emails reach the alumni.',
+      '<button class="btn ' + (ST.testMode ? 'red' : 'light') + '" id="mode">' + (ST.testMode ? 'Turn Test mode OFF (go live)' : 'Turn Test mode back ON') + '</button>');
+    h += step(5, c.invited > 0 && c.inviteLeft === 0, 'Send the invitations', c.inviteLeft + ' people have not been invited yet' + (c.invited ? ' · ' + c.invited + ' already invited' : '') + '. Each person gets it only once.',
+      '<button class="btn green" id="sendInv"' + (c.inviteLeft ? '' : ' disabled') + '>Send ' + c.inviteLeft + ' invitation' + (c.inviteLeft === 1 ? '' : 's') + '</button><div class="progress" id="pInv" style="display:none"><i></i></div><div id="mInv" class="msg"></div>');
+    h += step(6, c.reminded > 0 && c.remindLeft === 0, 'Send the reminder (6–7 Dec)', c.remindLeft + ' invited people have not replied and not been reminded yet.',
+      '<button class="btn" id="sendRem"' + (c.remindLeft ? '' : ' disabled') + '>Send ' + c.remindLeft + ' reminder' + (c.remindLeft === 1 ? '' : 's') + '</button><div class="progress" id="pRem" style="display:none"><i></i></div><div id="mRem" class="msg"></div>');
+    h += '</div><div class="small">Emails you can still send today: ' + ST.quota + ' · Confirmation form: ' + (ST.confOpen ? 'open' : '<b>closed</b>') + ' · On-spot form: ' + (ST.spotOpen ? 'open' : '<b>closed</b>') + '</div>';
+
+    // ---- walk-ins ----
+    if (c.pending.length) {
+      h += '<h2>Walk-ins waiting for approval</h2><div class="card"><table><tr><th>Name</th><th>Roll no</th><th class="hide-m">Email</th><th class="hide-m">Phone</th><th></th></tr>' +
+        c.pending.map(function (p) { return '<tr><td>' + esc(p.name) + (p.guests ? ' +' + p.guests : '') + '</td><td>' + esc(p.roll) + '</td><td class="hide-m">' + esc(p.email) + '</td><td class="hide-m">' + esc(p.phone) + '</td><td><button class="btn sm green" data-row="approve" data-id="' + p.id + '">Approve</button></td></tr>'; }).join('') + '</table></div>';
+    }
+
+    // ---- numbers ----
+    h += '<h2>Rooms & plates</h2><div class="tiles">' + tile(d.rooms.Male, 'Rooms – men') + tile(d.rooms.Female, 'Rooms – women') +
+      M.map(function (m) { return tile(d.plates[m] + '<span style="font-size:14px;color:#6e6e73"> / ' + d.served[m] + ' served</span>', m + ' plates'); }).join('') + tile(d.arrivedPeople, 'Arrived (people)') + '</div>';
+
+    // ---- people ----
+    h += '<h2>Everyone</h2><div class="card"><input id="q" placeholder="Search name, email, phone, roll no…"><div style="overflow-x:auto"><table id="ppl"></table></div></div>';
+
+    // ---- settings ----
+    h += '<h2 id="settings">Settings</h2><div class="card">' + ST.keys.filter(function (k) { return k !== 'Test mode'; }).map(function (k) {
+      return '<div class="set"><label>' + esc(k) + '</label><input data-key="' + esc(k) + '" value="' + esc(s[k] || '') + '"><button class="btn sm light" data-save="' + esc(k) + '">Save</button></div>';
+    }).join('') + '<div class="small" style="margin-top:8px">Lines starting with “[to fill]” are left out of emails. Times look like 2026-12-09 23:59. Choices are separated by commas; people by “;”.</div><div id="mSet" class="msg"></div></div>';
+
+    // ---- activity ----
+    h += '<h2>Latest activity</h2><div class="card"><table>' + (d.recent.length ? d.recent.map(function (x) { return '<tr><td class="small" style="white-space:nowrap">' + esc(x.t) + '</td><td>' + esc(x.name || '') + '<div class="small">' + esc(x.where) + ' · ' + esc(x.what) + '</div></td></tr>'; }).join('') : '<tr><td class="small">Nothing yet.</td></tr>') + '</table></div>';
+
+    // ---- links ----
+    h += '<h2>Links</h2><div class="card small" style="line-height:1.9">Volunteers & team (scanning, live dashboard): <a href="' + esc(ST.teamLink) + '" target="_blank">' + esc(ST.teamLink) + '</a><br>On-spot registration form (poster): <a href="' + esc(ST.spotLink) + '" target="_blank">open</a><br>Confirmation form: <a href="' + esc(ST.confLink) + '" target="_blank">open</a></div>';
+
+    // ---- start fresh ----
+    if (ST.testMode) h += '<h2>Start fresh</h2><div class="card danger"><div class="small" style="margin-bottom:8px">Removes <b>all people and all test activity</b> (Attendees, Families, Log, form answers). Settings, forms, links and PINs stay. Only possible while Test mode is ON.</div><div class="row"><input id="freshTxt" placeholder="Type START FRESH" style="max-width:240px"><button class="btn red" id="fresh">Start fresh</button></div><div id="mFresh" class="msg"></div></div>';
+
+    app.innerHTML = h;
+    people('');
+    bind();
+  }
+  function step(n, done, title, desc, body) {
+    return '<div class="step"><div class="num' + (done ? ' done' : '') + '">' + (done ? '✓' : n) + '</div><div style="flex:1"><div class="t">' + title + '</div><div class="d">' + desc + '</div>' + body + '</div></div>';
+  }
+  function people(q) {
+    q = q.toLowerCase();
+    var list = PEOPLE.filter(function (p) { return !q || [p.name, p.email, p.phone, p.roll, p.guests].join(' ').toLowerCase().indexOf(q) >= 0; });
+    var st = function (p) {
+      if (!p.ok) return '<span class="chip c-w">Needs approval</span>';
+      if (p.served) return '<span class="chip c-ok">Gala ✓</span>';
+      if (p.arrived) return '<span class="chip c-ok">Arrived</span>';
+      if (p.reply === 'Coming') return '<span class="chip c-ok">Coming · ' + p.people + '</span>';
+      if (p.reply === 'Not coming') return '<span class="chip c-no">Not coming</span>';
+      return '<span class="chip c-g">' + (p.reminded ? 'Reminded' : p.invited ? 'Invited' : 'Not invited') + '</span>';
+    };
+    $('ppl').innerHTML = '<tr><th>Name</th><th class="hide-m">Email</th><th>Status</th><th class="hide-m">Plates V/N/J</th><th></th></tr>' +
+      list.slice(0, 300).map(function (p) {
+        return '<tr><td>' + esc(p.name) + '<div class="small">' + esc(p.year ? 'Class of ' + p.year : '') + (p.src === 'On-spot' ? ' · on-spot' : '') + '</div></td><td class="hide-m small">' + esc(p.email) + '</td><td>' + st(p) + '</td><td class="hide-m">' + (p.reply === 'Coming' ? p.plates.join(' / ') : '') + '</td><td style="white-space:nowrap">' +
+          (p.ok ? '<button class="btn sm light" data-row="resend" data-id="' + p.id + '">Resend</button> ' : '<button class="btn sm green" data-row="approve" data-id="' + p.id + '">Approve</button> ') +
+          (p.arrived ? '<button class="btn sm light" data-row="undo" data-id="' + p.id + '">Undo check-in</button>' : '<button class="btn sm light" data-row="remove" data-id="' + p.id + '">Remove</button>') + '</td></tr>';
+      }).join('') + (list.length > 300 ? '<tr><td colspan="5" class="small">Showing 300 of ' + list.length + ' – search to narrow.</td></tr>' : '') +
+      (!list.length ? '<tr><td colspan="5" class="small">Nobody yet.</td></tr>' : '');
+    bindRows();
+  }
+  function bindRows() {
+    [].forEach.call(document.querySelectorAll('[data-row]'), function (b) {
+      b.onclick = function () {
+        var what = b.getAttribute('data-row'), id = b.getAttribute('data-id'), p = PEOPLE.filter(function (x) { return x.id === id; })[0] || { name: 'this person' };
+        var q = { resend: 'Send the email again to ' + p.name + '?' + (ST.testMode ? '' : ' (LIVE – it reaches them.)'), undo: 'Undo check-in and Gala for ' + p.name + '?', remove: 'Remove ' + p.name + ' from the list?', approve: 'Approve ' + p.name + ' and email their pass?' }[what];
+        if (!confirm(q)) return;
+        b.disabled = true; b.textContent = '…';
+        call({ api: 'admin.row', id: id, do: what }).then(function (r) { alert(r.ok ? r.message : r.error); load(); });
+      };
+    });
+  }
+  function sendLoop(what, btn, bar, msgId) {
+    var total = what === 'invites' ? ST.counts.inviteLeft : ST.counts.remindLeft, done = 0, fails = [];
+    var who = ST.testMode ? '\n\nTEST MODE is ON → they go to ' + ST.testEmail + ', not to alumni.' : '\n\nLIVE → ' + total + ' alumni will receive it now.';
+    if (!confirm('Send ' + total + ' ' + (what === 'invites' ? 'invitations' : 'reminders') + '?' + who)) return;
+    btn.disabled = true; $(bar).style.display = 'block';
+    (function next() {
+      say(msgId, 'Sending… ' + done + ' of ' + total + ' – please keep this page open.', true);
+      call({ api: 'admin.send', what: what }).then(function (r) {
+        if (!r.ok) { say(msgId, r.error + (done ? ' (' + done + ' were sent.)' : ''), false); btn.disabled = false; return; }
+        done += r.sent; fails = fails.concat(r.failed || []);
+        $(bar).firstChild.style.width = Math.min(100, Math.round(100 * done / Math.max(1, total))) + '%';
+        if (r.left > 0 && r.sent > 0) return next();
+        say(msgId, '✓ ' + done + ' sent.' + (fails.length ? '\nFailed (' + fails.length + '): ' + fails.join('; ') : ''), !fails.length);
+        setTimeout(load, 2500);
+      }).catch(function () { say(msgId, 'Connection lost after ' + done + '. Press the button again – nobody gets it twice.', false); btn.disabled = false; });
+    })();
+  }
+  function bind() {
+    $('refresh').onclick = function (e) { e.preventDefault(); load(); };
+    $('out').onclick = function (e) { e.preventDefault(); logout(); };
+    $('q').oninput = function () { people(this.value); };
+    $('doPaste').onclick = function () {
+      var t = $('paste').value; if (!t.trim()) return say('mPaste', 'Paste the list first.', false);
+      var b = this; b.disabled = true; b.textContent = 'Adding…';
+      call({ api: 'admin.paste', text: t }).then(function (r) { b.disabled = false; b.textContent = 'Add these alumni'; say('mPaste', r.ok ? r.message : r.error, r.ok && !/⚠/.test(r.message)); if (r.ok) setTimeout(load, 4000); });
+    };
+    [].forEach.call(document.querySelectorAll('[data-test]'), function (b) {
+      b.onclick = function () { b.disabled = true; say('mTest', 'Sending…', true); call({ api: 'admin.test', what: b.getAttribute('data-test') }).then(function (r) { b.disabled = false; say('mTest', r.ok ? r.message : r.error, r.ok); }); };
+    });
+    $('mode').onclick = function () {
+      var goLive = ST.testMode;
+      if (goLive && prompt('Going LIVE: from now on emails reach the real alumni.\n\nType LIVE to confirm.') !== 'LIVE') return;
+      if (!goLive && !confirm('Turn Test mode back ON? Emails will go only to ' + ST.testEmail + '.')) return;
+      call({ api: 'admin.set', key: 'Test mode', value: goLive ? 'NO' : 'YES' }).then(function (r) { if (!r.ok) alert(r.error); load(); });
+    };
+    if ($('sendInv')) $('sendInv').onclick = function () { sendLoop('invites', this, 'pInv', 'mInv'); };
+    if ($('sendRem')) $('sendRem').onclick = function () { sendLoop('reminders', this, 'pRem', 'mRem'); };
+    [].forEach.call(document.querySelectorAll('[data-save]'), function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute('data-save'), v = document.querySelector('[data-key="' + k + '"]').value;
+        b.disabled = true; b.textContent = '…';
+        call({ api: 'admin.set', key: k, value: v }).then(function (r) { b.disabled = false; b.textContent = r.ok ? 'Saved ✓' : 'Save'; say('mSet', r.ok ? k + ' saved.' : r.error, r.ok); });
+      };
+    });
+    if ($('fresh')) $('fresh').onclick = function () {
+      var t = $('freshTxt').value; if (t.trim().toUpperCase() !== 'START FRESH') return say('mFresh', 'Type START FRESH first.', false);
+      if (!confirm('Remove ALL people and test activity? This cannot be undone.')) return;
+      var b = this; b.disabled = true; b.textContent = 'Clearing…';
+      call({ api: 'admin.fresh', confirm: t }).then(function (r) { say('mFresh', r.ok ? r.message : r.error, r.ok); if (r.ok) setTimeout(load, 2500); else b.disabled = false; });
+    };
+  }
+  if (PIN) load(); else login();
+})();
+</script>
+</body>
+</html>
