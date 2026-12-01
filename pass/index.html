@@ -129,6 +129,17 @@ a.row:active,button.row:active{background:#e5e5ea}
 .conf .ck svg{width:24px;height:24px}
 .conf b{display:block;font-size:17px;letter-spacing:-.01em}.conf span{display:block;color:var(--sec);font-size:14px;margin-top:2px;line-height:1.4}
 .back{display:inline-flex;align-items:center;gap:4px;color:var(--blue);font-size:16px;margin:-6px 0 12px;background:none;border:0;padding:0;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:0;background:rgba(118,118,128,.12);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer;color:var(--text);transition:background .2s,color .2s}
+.chip.on{background:var(--navy);color:#fff}
+.chip.sm{padding:6px 10px;font-size:13px}
+.blk .chips:has(.sm){gap:6px}
+.blk{display:block;padding:14px 16px;position:relative}
+.blk+.blk:before,.row+.blk:before,.blk+.row:before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+.blk .t{font-size:16px}.blk .s{font-size:13px;color:var(--sec);margin-top:1px}
+.gname{width:100%;border:0;outline:0;background:rgba(118,118,128,.08);border-radius:10px;padding:10px 12px;font-size:16px;margin-top:8px}
+.prog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sec);margin:8px 16px 0}
+.prog .bar{flex:1;height:4px;border-radius:2px;background:#e3e3e8;overflow:hidden}.prog .bar i{display:block;height:100%;background:var(--green);border-radius:2px;transition:width .3s}
 .fade{animation:fade .35s ease both}@keyframes fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -204,17 +215,39 @@ a.row:active,button.row:active{background:#e5e5ea}
   }
   function scanTo(d) { var c = d.cfg && d.cfg.scanLine || ''; var m = c.match(/at the (.+)\.$/); return m ? 'show it at the ' + m[1] : 'keep it handy'; }
 
+  var RELS = ['Spouse', 'Child', 'Parent', 'Sibling', 'Friend'];
   function rsvpBlock(d) {
-    var coming = d.rsvp === 'Coming', no = d.rsvp === 'Not coming', meals = d.meals || [];
+    var coming = d.rsvp === 'Coming', no = d.rsvp === 'Not coming', meals = d.meals || [], open = d.rsvpOpen !== false;
+    if (!open) {
+      var h0 = '<div class="hdr">Your RSVP</div><div class="group">' +
+        '<div class="row"><div class="grow t">Status</div><div class="val">' + (coming ? 'Coming' : no ? 'Can’t make it' : 'No reply') + '</div></div>' +
+        (coming && d.meal ? '<div class="row"><div class="grow t">Plate</div><div class="val">' + esc(d.meal) + '</div></div>' : '') +
+        (coming ? '<div class="row"><div class="grow t">Guests</div><div class="val">' + (d.guestsExpected || 0) + '</div></div>' : '') +
+        (coming && d.arrival ? '<div class="row"><div class="grow t">Arriving</div><div class="val">' + esc(d.arrival) + '</div></div>' : '') + '</div>';
+      return h0 + '<div class="foot">Confirmations closed' + (d.confirmBy ? ' on ' + esc(d.confirmBy) : '') + '. Need a change? Just write to us at <a href="mailto:alumnirelations@iitgn.ac.in">alumnirelations@iitgn.ac.in</a> – we’ll take care of it.</div>';
+    }
     var h = '<div class="hdr">Your RSVP</div><div class="group"><div class="row"><div class="seg">' +
       '<button class="' + (coming ? 'on' : '') + '" data-rsvp="yes">I’m coming</button><button class="' + (no ? 'on' : '') + '" data-rsvp="no">Can’t make it</button></div></div>';
     if (coming) {
-      if (meals.length) h += '<div class="row" style="flex-wrap:wrap;gap:8px"><div class="grow t">Gala Dinner plate</div><div class="seg" style="width:auto;flex:0 0 190px">' +
+      if (meals.length) h += '<div class="blk"><div class="t">Gala Dinner plate</div><div class="seg" style="margin-top:10px">' +
         meals.map(function (m) { return '<button class="' + (d.meal === m ? 'on' : '') + '" data-meal="' + esc(m) + '"><span class="dot' + (/non/i.test(m) ? ' n' : '') + '"></span>' + esc(m) + '</button>'; }).join('') + '</div></div>';
-      var n = d.guestsExpected || 0;
+      var n = d.guestsExpected || 0, gi = d.guestInfo || [];
       h += '<div class="row"><div class="grow"><div class="t">Guests</div><div class="s">Non-IITGN, coming with you</div></div><div class="step"><button data-g="-1"' + (n <= 0 ? ' disabled' : '') + ' aria-label="Fewer guests">−</button><i></i><span>' + n + '</span><i></i><button data-g="1"' + (n >= 6 ? ' disabled' : '') + ' aria-label="More guests">+</button></div></div>';
+      for (var i = 0; i < n; i++) {
+        var g = gi[i] || { name: '', rel: '' };
+        h += '<div class="blk"><div class="s">Guest ' + (i + 1) + '</div><input class="gname" data-gi="' + i + '" placeholder="Full name – it goes on their pass" value="' + esc(g.name) + '" autocomplete="off">' +
+          '<div class="chips">' + RELS.map(function (r) { return '<button class="chip sm' + (g.rel === r ? ' on' : '') + '" data-rel="' + i + '|' + r + '">' + r + '</button>'; }).join('') + '</div></div>';
+      }
+      if ((d.arrivals || []).length) h += '<div class="blk"><div class="t">When will you arrive?</div><div class="chips">' + d.arrivals.map(function (o) { return '<button class="chip' + (d.arrival === o ? ' on' : '') + '" data-arr="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div></div>';
+      if ((d.departures || []).length) h += '<div class="blk"><div class="t">When will you leave?</div><div class="chips">' + d.departures.map(function (o) { return '<button class="chip' + (d.departure === o ? ' on' : '') + '" data-dep="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div></div>';
     }
-    h += '</div><div class="foot">' + (coming ? 'Saved as you tap. Your guests’ passes are handed over in your welcome email at the Registration Desk.' : no ? 'Thank you for letting us know – we will miss you. Plans change? Tap “I’m coming”.' : 'One tap helps us plan your evening.') + '</div>';
+    h += '</div>';
+    if (coming) {
+      var steps = [!!d.meal || !meals.length, !(d.arrivals || []).length || !!d.arrival, !(d.departures || []).length || !!d.departure, (d.guestInfo || []).filter(function (g) { return g.name; }).length >= (d.guestsExpected || 0)];
+      var done = steps.filter(Boolean).length, all = done === steps.length;
+      h += '<div class="prog"><div class="bar"><i style="width:' + Math.round(done / steps.length * 100) + '%"></i></div>' + (all ? '<b style="color:var(--green)">All set ✓</b>' : done + ' of ' + steps.length + ' done') + '</div>';
+      h += '<div class="foot">' + (all ? 'Thank you – we have everything we need. Your room, your plate and your welcome will be ready.' : 'Saved as you tap. It helps us plan rooms, food and a warm welcome.') + (d.confirmBy ? ' You can change anything until ' + esc(d.confirmBy) + '.' : '') + '</div>';
+    } else h += '<div class="foot">' + (no ? 'Thank you for letting us know – we will miss you. Plans change? Tap “I’m coming”.' : 'One tap helps us plan your evening.' + (d.confirmBy ? ' Kindly reply by ' + esc(d.confirmBy) + '.' : '')) + '</div>';
     return h;
   }
 
@@ -250,7 +283,7 @@ a.row:active,button.row:active{background:#e5e5ea}
     if (d.askRsvp) h += rsvpBlock(d);
     h += guestsBlock(d) + weekendBlock(d);
     h += '<div class="sign"><b>With love from IITGN</b>' + esc(d.team || 'Alumni Relations') + '</div>';
-    app.innerHTML = h;
+    var y = window.scrollY; app.innerHTML = h; window.scrollTo(0, y);
     $('qr').innerHTML = svgOf(qrSvg(d.link));
     wire();
   }
@@ -263,16 +296,33 @@ a.row:active,button.row:active{background:#e5e5ea}
       if (b.dataset.meal) return send(b.dataset.meal, null, b.dataset.meal + ' plate saved');
       if (b.dataset.g) { var n = Math.max(0, Math.min(6, (D.guestsExpected || 0) + (+b.dataset.g))); return send('guests', n, n + (n === 1 ? ' guest' : ' guests') + ' saved'); }
       if (b.dataset.share) return shareGuest(D.guests[+b.dataset.share]);
+      if (b.dataset.arr) return send('arrival', b.dataset.arr, 'Arrival saved');
+      if (b.dataset.dep) return send('departure', b.dataset.dep, 'Departure saved');
+      if (b.dataset.rel) { var pr = b.dataset.rel.split('|'), gi = guestArr(); gi[+pr[0]].rel = pr[1]; return saveGuests(gi, true); }
     };
+    app.onchange = function (e) { var t = e.target; if (t.dataset && t.dataset.gi != null) { var gi = guestArr(); gi[+t.dataset.gi].name = t.value.trim(); saveGuests(gi, false); } };
+  }
+  function guestArr() { var a = (D.guestInfo || []).map(function (g) { return { name: g.name, rel: g.rel }; }); while (a.length < (D.guestsExpected || 0)) a.push({ name: '', rel: '' }); return a; }
+  function saveGuests(gi, redraw) {
+    D.guestInfo = gi; store('hc:' + PID, D); if (redraw) renderPass(D);
+    get({ api: 'rsvp', p: PID, c: 'guestinfo', n: JSON.stringify(gi.filter(function (g) { return g.name; })) }).then(function (r) {
+      if (!r || !r.ok) throw 0; toast('Guest saved');
+      // no redraw while typing, so the next field keeps focus
+    }).catch(function () { toast('Couldn’t save – please try again'); });
   }
   function send(c, n, msg) {
     var prev = JSON.parse(JSON.stringify(D));
-    if (c === 'no') D.rsvp = 'Not coming'; else if (c === 'guests') D.guestsExpected = n; else { D.rsvp = 'Coming'; if (c !== 'yes') D.meal = c; }
+    if (c === 'no') D.rsvp = 'Not coming'; else if (c === 'guests') D.guestsExpected = n; else if (c === 'arrival') D.arrival = n; else if (c === 'departure') D.departure = n; else { D.rsvp = 'Coming'; if (c !== 'yes') D.meal = c; }
     renderPass(D); store('hc:' + PID, D);   // instant, optimistic
     var params = { api: 'rsvp', p: PID, c: c }; if (n != null) params.n = n;
+    var y0 = window.scrollY; window.scrollTo(0, y0);
     get(params).then(function (r) {
-      if (!r || !r.ok) throw 0;
-      D.rsvp = r.rsvp; D.meal = r.meal; D.guestsExpected = r.guests; renderPass(D); store('hc:' + PID, D); toast(msg);
+      if (!r || (!r.ok && !r.closed)) throw 0;
+      if (r.closed) { D.rsvpOpen = false; renderPass(D); toast('Confirmations have closed'); return; }
+      var keepNames = D.guestInfo;
+      D.rsvp = r.rsvp; D.meal = r.meal; D.guestsExpected = r.guests; D.arrival = r.arrival; D.departure = r.departure;
+      D.guestInfo = (r.guestInfo && r.guestInfo.length >= (keepNames || []).filter(function (g) { return g.name; }).length) ? r.guestInfo : keepNames;
+      var y = window.scrollY; renderPass(D); window.scrollTo(0, y); store('hc:' + PID, D); toast(msg);
     }).catch(function () { D = prev; renderPass(D); toast('Couldn’t save – please try again'); });
   }
   function shareGuest(g) {
