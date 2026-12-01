@@ -277,7 +277,7 @@ a.row:active,button.row:active{background:#e5e5ea}
     var sub = d.checkedIn ? 'You’re checked in. Enjoy every moment.' : '19–20 December 2026 · IIT Gandhinagar';
     var h = shell(greet, sub);
     if (CONF && d.askRsvp) h += '<div class="conf"><div class="ck">' + (CONF === 'no' ? ICON.q : ICON.ok) + '</div><div><b>' + (CONF === 'no' ? 'Thank you for letting us know.' : 'You’re confirmed, ' + esc(first(p.name)) + '.') + '</b><span>' +
-      (CONF === 'no' ? 'We’ll miss you. If plans change, just tap “I’m coming” below.' : (d.meal ? esc(d.meal) + ' plate saved. ' : '') + 'Bringing guests? Set the number below – that’s all.') + '</span></div></div>';
+      (CONF === 'no' ? 'We’ll miss you. If plans change, just tap “I’m coming” below.' : (d.meal ? esc(d.meal) + ' plate saved. Bringing guests? Add them below – that’s all.' : 'Just pick your plate below and add any guests – that’s all.')) + '</span></div></div>';
     h += passCard(d);
     h += '<button class="btn ghost" id="save">' + ICON.down + 'Save pass to Photos</button>';
     if (d.askRsvp) h += rsvpBlock(d);
