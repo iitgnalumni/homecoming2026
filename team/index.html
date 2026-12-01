@@ -80,7 +80,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:9px 4px;bord
   function ready() {
     var v = load(), desk = v.counter === 'desk';
     app.innerHTML = head + '<div class="card ready"><div class="ic">' + (desk ? '🛎️' : '🍽️') + '</div><b>This phone is ready for the ' + (desk ? 'Registration Desk' : 'Gala Dinner') + '</b>' +
-      '<div class="small">Open the normal <b>Camera</b> app and point it at the alumnus’ QR, then tap the link that appears.</div></div>' +
+      '<div class="small">Open the normal <b>Camera</b> app and point it at the alumnus’ QR, then tap the link that appears.<br><br><b>Test first:</b> scan any pass – you should see a coloured ' + (desk ? 'Registration Desk' : 'Gala Dinner') + ' screen, not the alumnus’ pass. If you see their pass, open this page in Safari/Chrome and sign in again.</div></div>' +
       '<h2>QR not working? Search</h2><div class="card"><input id="q" placeholder="Name, phone, email or roll no"><div class="res" id="res"></div></div>' +
       '<a class="btn light" href="#" id="sw">Switch counter</a>';
     var t = null;
@@ -124,6 +124,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:9px 4px;bord
     }
     draw(); clearInterval(timer); timer = setInterval(draw, 30000);
   }
+  // In-app browsers (WhatsApp, Gmail, Instagram…) keep their own memory – the phone camera opens Safari/Chrome instead.
+  var inApp = /FBAN|FBAV|Instagram|WhatsApp|Line\/|GSA\/|wv\)/i.test(navigator.userAgent);
+  if (inApp) document.body.insertAdjacentHTML('afterbegin', '<div style="background:#fff1de;color:#7a4a00;padding:12px 16px;font:14px/1.5 -apple-system,Segoe UI,Roboto,Arial;text-align:center"><b>Please open this link in Safari (iPhone) or Chrome (Android).</b><br>Tap ⋯ / ⋮ → “Open in browser”. Otherwise scanning will not work.</div>');
   var v = load();
   if (!v || !v.pin) login();
   else if (location.hash === '#switch' || !v.counter) choose();

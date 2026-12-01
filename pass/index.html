@@ -114,7 +114,8 @@ h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.12;marg
         var ps = r.pass;
         if (r.already) return shell('r', '<div class="big">✕ Already served</div><div class="who">' + people(ps) + '</div><div class="ppl">at ' + esc(ps.served) + '</div>' + plates(ps.plates));
         if (r.notArrived) return shell('o', '<div class="big">Not checked in</div><div class="who">' + people(ps) + '</div><div class="ppl">They did not pass the Registration Desk. Please call the team – a team member can scan it to let them in.</div>');
-        shell('g', '<div class="big">✓ Serve</div><div class="who">' + people(ps) + '</div>' + plates(ps.plates));
+        var tot = ps.plates.Veg + ps.plates['Non-veg'] + ps.plates.Jain;
+        shell('g', '<div class="big">✓ Serve ' + ps.people + '</div><div class="who">' + people(ps) + '</div>' + (tot ? plates(ps.plates) : '<div class="big" style="font-size:24px">Plates not chosen – please ask them</div>'));
       }).catch(function () { fail('No internet – try again'); });
     }
     return;
@@ -141,7 +142,8 @@ h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.12;marg
     if (r.whatsapp) h += '<a class="btn b-wa" href="' + esc(r.whatsapp) + '">WhatsApp group</a>';
     if (r.editLink) h += '<a class="btn b-light" href="' + esc(r.editLink) + '">Change my answers</a>';
     h += '<a class="btn b-light" href="schedule.pdf">The programme</a>' +
-      '<p class="note">One QR for your whole family. Show it at the Registration Desk and at the Gala Dinner.<br>Tip: take a screenshot.</p></div>';
+      '<p class="note">One QR for your whole family. Show it at the Registration Desk and at the Gala Dinner.<br>Tip: take a screenshot.</p>' +
+      '<p class="note" style="margin-top:26px;font-size:12px"><a href="' + TEAM + '" style="color:var(--sec)">Volunteer? Set up this phone</a></p></div>';
     app.innerHTML = h;
   }
   if (cache) draw(cache);
