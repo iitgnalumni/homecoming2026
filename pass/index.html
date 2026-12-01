@@ -103,6 +103,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.12;marg
           this.disabled = true; this.textContent = 'Saving…';
           post({ api: 'desk', pin: vol.pin, p: ID, by: vol.by }).then(function (d) {
             if (!d.ok) return fail(d.error);
+            if (d.mailed) { try { fetch(API, { method: 'POST', body: JSON.stringify({ api: 'welcome', pin: vol.pin, p: ID }), keepalive: true }); } catch (e) {} }
             shell('g', '<div class="big">✓ Welcome home, ' + esc(d.pass.first) + '!</div><div class="who">' + d.pass.people + ' ' + (d.pass.people > 1 ? 'people' : 'person') + ' checked in</div>' + plates(d.pass.plates) +
               '<div class="ppl">' + (d.mailed ? 'Welcome email on its way.' : '') + ' Hand over ' + d.pass.people + ' welcome kit' + (d.pass.people > 1 ? 's' : '') + '.</div>');
           }).catch(function () { fail('No internet – try again'); });
