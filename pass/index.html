@@ -370,8 +370,8 @@ a.row:active,button.row:active{background:#e5e5ea}
   else {
     // show the form instantly; quietly confirm with the server that registration is still open
     var DEF = { event: 'Homecoming 2026', team: 'Alumni Relations', meals: ['Veg', 'Non-veg'], open: true };
-    renderRegister(store('hc:cfg') || DEF);
-    get({ api: 'cfg' }).then(function (c) { store('hc:cfg', c); if (!c.open || JSON.stringify(c.meals) !== JSON.stringify((store('hc:cfg') || DEF).meals)) renderRegister(c); else if (!c.open) renderRegister(c); }).catch(function () { });
+    var prev = store('hc:cfg') || DEF; renderRegister(prev);
+    get({ api: 'cfg' }).then(function (c) { store('hc:cfg', c); if (c.open !== prev.open || JSON.stringify(c.meals) !== JSON.stringify(prev.meals)) renderRegister(c); }).catch(function () { });
   }
 })();
 </script>
