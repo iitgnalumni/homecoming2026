@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Homecoming 2026 · Team &amp; Volunteers</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<style>
+  :root { --bg:#000; --card:#1c1c1e; --sep:rgba(84,84,88,.6); --text:#fff; --sec:rgba(235,235,245,.6); --gold:#d4af37; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 28px 16px 60px; }
+  .eyebrow { color: var(--gold); font-size: 12px; letter-spacing: .28em; text-transform: uppercase; font-weight: 600; }
+  h1 { font-size: 34px; font-weight: 800; letter-spacing: -.02em; margin: 6px 0 4px; }
+  .sub { color: var(--sec); font-size: 15px; margin: 0 0 22px; }
+  .hdr { color: var(--sec); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; margin: 26px 16px 8px; }
+  .group { background: var(--card); border-radius: 14px; overflow: hidden; }
+  a.row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; color: var(--text); text-decoration: none; position: relative; }
+  a.row + a.row:before { content: ''; position: absolute; top: 0; left: 64px; right: 0; height: 1px; background: var(--sep); }
+  a.row:active { background: #2c2c2e; }
+  .ico { width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 19px; flex: none; }
+  .t1 { font-weight: 600; } .t2 { color: var(--sec); font-size: 14px; margin-top: 1px; }
+  .grow { flex: 1; } .chev { color: rgba(235,235,245,.3); font-size: 22px; }
+  .steps { background: var(--card); border-radius: 14px; padding: 6px 16px; }
+  .step { display: flex; gap: 12px; padding: 10px 0; font-size: 15px; color: rgba(255,255,255,.88); }
+  .step + .step { border-top: 1px solid var(--sep); }
+  .n { width: 24px; height: 24px; border-radius: 12px; background: var(--gold); color: #000; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 1px; }
+  .foot { color: var(--sec); font-size: 13px; margin: 10px 16px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">IITGN · Homecoming 2026</div>
+  <h1>Team &amp; Volunteers</h1>
+  <p class="sub">19–20 December · Ask the Alumni Relations team for your PIN.</p>
+
+  <div class="hdr">Volunteers</div>
+  <div class="group">
+    <a class="row" id="scan"><div class="ico" style="background:#007AFF">📷</div><div class="grow"><div class="t1">Open the scanner</div><div class="t2">Registration Desk · Gala Dinner · Help Desk</div></div><span class="chev">›</span></a>
+  </div>
+
+  <div class="hdr">How to scan</div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div>Open the scanner, type the PIN and your name, then pick your counter.</div></div>
+    <div class="step"><div class="n">2</div><div><b>Registration Desk:</b> scan → tap their plate (Veg / Non-veg) → set the number of guests with − / + → tap a plate for each guest → <b>Save</b>. Guest passes are emailed to them.</div></div>
+    <div class="step"><div class="n">3</div><div><b>Gala Dinner:</b> scan and hand over the plate shown in big letters.</div></div>
+    <div class="step"><div class="n">4</div><div><b>Orange screen</b> (not activated, waiting for approval, already scanned): ask them kindly to wait a moment and call the Alumni Relations team.</div></div>
+    <div class="step"><div class="n">5</div><div>QR not scanning? Type their name in the search box.</div></div>
+  </div>
+
+  <div class="hdr">Alumni Relations team only</div>
+  <div class="group">
+    <a class="row" id="team"><div class="ico" style="background:#FF9500">🛡️</div><div class="grow"><div class="t1">Team console</div><div class="t2">Approve walk-ins · spare passes · fix anything</div></div><span class="chev">›</span></a>
+    <a class="row" id="dash"><div class="ico" style="background:#5856D6">📊</div><div class="grow"><div class="t1">Live dashboard</div><div class="t2">Who's in · plates · confirmations</div></div><span class="chev">›</span></a>
+    <a class="row" id="spares"><div class="ico" style="background:#AF52DE">🖨️</div><div class="grow"><div class="t1">Print spare passes</div><div class="t2">Team passes, always active</div></div><span class="chev">›</span></a>
+  </div>
+  <p class="foot">Alumni link (passes &amp; on-spot registration): iitgnalumni.github.io/homecoming2026/pass</p>
+</div>
+<script>
+  var APP = 'https://script.google.com/macros/s/AKfycbz6yrBIFZ-q1KVqZTVjfxIZUhDS1V9a8cXxQsRqFp6qXWPO_7-auGIAE-ZAH5X6L3o_0w/exec';
+  ['scan', 'team', 'dash', 'spares'].forEach(function (k) { document.getElementById(k).href = APP + '?page=' + k; });
+</script>
+</body>
+</html>

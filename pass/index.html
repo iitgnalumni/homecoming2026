@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IITGN Homecoming 2026 · My pass</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0a08">
+<meta property="og:title" content="IITGN Homecoming 2026 · Your pass">
+<meta property="og:description" content="Your boarding pass for Homecoming 2026 · 19–20 December · IIT Gandhinagar">
+<meta property="og:image" content="https://lh3.googleusercontent.com/d/1L3neZpuZUyfMIplrxxVCoN6TUpZRjBjg=w1200">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #0b0a08; overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+             color: #d4af37; font: italic 18px Georgia, serif; letter-spacing: .04em; transition: opacity .6s; }
+  .loading h1 { margin: 0; font: 600 13px/1 Georgia, serif; letter-spacing: .18em; text-transform: uppercase; color: rgba(243,233,210,.55); }
+  .loading.gone { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="loading" id="loading"><h1>IITGN Homecoming 2026</h1><span>Printing your pass&hellip;</span></div>
+<iframe id="app" title="IITGN Homecoming 2026 · My pass" allow="clipboard-write; fullscreen"></iframe>
+<script>
+  // Pass pages, confirmation buttons and on-spot registration (Google Apps Script web app).
+  var APP = 'https://script.google.com/macros/s/AKfycbz6yrBIFZ-q1KVqZTVjfxIZUhDS1V9a8cXxQsRqFp6qXWPO_7-auGIAE-ZAH5X6L3o_0w/exec';
+  var f = document.getElementById('app');
+  f.addEventListener('load', function () { document.getElementById('loading').className = 'loading gone'; });
+  f.src = APP + (location.search && location.search.length > 1 ? location.search : '?page=register');
+</script>
+</body>
+</html>
