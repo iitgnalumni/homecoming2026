@@ -70,6 +70,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:9px 4px;bord
     app.innerHTML = head + '<p class="sub">Where are you today' + (v.by ? ', ' + esc(v.by) : '') + '?</p>' +
       '<div class="choice" data-c="desk"><span class="ic">🛎️</span><div>Registration Desk<small>Welcome alumni in – scan their QR</small></div></div>' +
       '<div class="choice" data-c="gala"><span class="ic">🍽️</span><div>Gala Dinner<small>Scan the QR – see how many plates to serve</small></div></div>' +
+      (v.role === 'team' ? '<div class="choice" data-c="late"><span class="ic">🕖</span><div>Late registration (before Gala)<small>Team only – activate late arrivals’ QR, 10–20 min before the Gala</small></div></div>' : '') +
       (v.role === 'team' ? '<div class="choice" data-c="dash"><span class="ic">📊</span><div>Live dashboard<small>Replies, rooms, plates, arrivals</small></div></div>' : '') +
       '<p class="small" style="margin-top:22px">Signed in as ' + (v.role === 'team' ? 'Alumni Relations team' : 'volunteer') + '. <a href="#" id="out">Sign out</a></p>';
     [].forEach.call(document.querySelectorAll('.choice'), function (el) {
@@ -78,9 +79,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:9px 4px;bord
     document.getElementById('out').onclick = function (e) { e.preventDefault(); localStorage.removeItem('hc:vol'); login(); };
   }
   function ready() {
-    var v = load(), desk = v.counter === 'desk';
-    app.innerHTML = head + '<div class="card ready"><div class="ic">' + (desk ? '🛎️' : '🍽️') + '</div><b>This phone is ready for the ' + (desk ? 'Registration Desk' : 'Gala Dinner') + '</b>' +
-      '<div class="small">Open the normal <b>Camera</b> app and point it at the alumnus’ QR, then tap the link that appears.<br><br><b>Test first:</b> scan any pass – you should see a coloured ' + (desk ? 'Registration Desk' : 'Gala Dinner') + ' screen, not the alumnus’ pass. If you see their pass, open this page in Safari/Chrome and sign in again.</div></div>' +
+    var v = load(), desk = v.counter !== 'gala', name = { desk: 'Registration Desk', late: 'Late registration', gala: 'Gala Dinner' }[v.counter];
+    app.innerHTML = head + '<div class="card ready"><div class="ic">' + (desk ? '🛎️' : '🍽️') + '</div><b>This phone is ready for ' + name + '</b>' +
+      '<div class="small">Open the normal <b>Camera</b> app and point it at the alumnus’ QR, then tap the link that appears.<br><br><b>Test first:</b> scan any pass – you should see a coloured ' + name + ' screen, not the alumnus’ pass. If you see their pass, open this page in Safari/Chrome and sign in again.</div></div>' +
       '<h2>QR not working? Search</h2><div class="card"><input id="q" placeholder="Name, phone, email or roll no"><div class="res" id="res"></div></div>' +
       '<a class="btn light" href="#" id="sw">Switch counter</a>';
     var t = null;

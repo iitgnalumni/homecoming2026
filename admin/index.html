@@ -110,6 +110,8 @@ a{color:var(--blue)}
       '<button class="btn green" id="sendInv"' + (c.inviteLeft ? '' : ' disabled') + '>Send ' + c.inviteLeft + ' invitation' + (c.inviteLeft === 1 ? '' : 's') + '</button><div class="progress" id="pInv" style="display:none"><i></i></div><div id="mInv" class="msg"></div>');
     h += step(6, c.reminded > 0 && c.remindLeft === 0, 'Send the reminder (6–7 Dec)', c.remindLeft + ' invited people have not replied and not been reminded yet.',
       '<button class="btn" id="sendRem"' + (c.remindLeft ? '' : ' disabled') + '>Send ' + c.remindLeft + ' reminder' + (c.remindLeft === 1 ? '' : 's') + '</button><div class="progress" id="pRem" style="display:none"><i></i></div><div id="mRem" class="msg"></div>');
+    h += step(7, false, 'Event day: “we have started” reminder', (c.dayAt ? 'Goes out <b>by itself on ' + esc(c.dayAt) + '</b>' : 'Not scheduled (set “Event-day reminder at” in Settings)') + ' to everyone who said they are coming but has not checked in yet – their QR is not active. ' + c.dayLeft + ' people would get it right now.',
+      '<div class="row"><button class="btn light" data-test="day">Sample</button><button class="btn" id="sendDay"' + (c.dayLeft ? '' : ' disabled') + '>Send it now (' + c.dayLeft + ')</button></div><div class="progress" id="pDay" style="display:none"><i></i></div><div id="mDay" class="msg"></div>');
     h += '</div><div class="small">Emails you can still send today: ' + ST.quota + ' · Confirmation form: ' + (ST.confOpen ? 'open' : '<b>closed</b>') + ' · On-spot form: ' + (ST.spotOpen ? 'open' : '<b>closed</b>') + '</div>';
 
     // ---- walk-ins ----
@@ -178,9 +180,9 @@ a{color:var(--blue)}
     });
   }
   function sendLoop(what, btn, bar, msgId) {
-    var total = what === 'invites' ? ST.counts.inviteLeft : ST.counts.remindLeft, done = 0, fails = [];
+    var total = what === 'invites' ? ST.counts.inviteLeft : what === 'day' ? ST.counts.dayLeft : ST.counts.remindLeft, done = 0, fails = [];
     var who = ST.testMode ? '\n\nTEST MODE is ON → they go to ' + ST.testEmail + ', not to alumni.' : '\n\nLIVE → ' + total + ' alumni will receive it now.';
-    if (!confirm('Send ' + total + ' ' + (what === 'invites' ? 'invitations' : 'reminders') + '?' + who)) return;
+    if (!confirm('Send ' + total + ' ' + (what === 'invites' ? 'invitations' : what === 'day' ? 'event-day reminders' : 'reminders') + '?' + who)) return;
     btn.disabled = true; $(bar).style.display = 'block';
     (function next() {
       say(msgId, 'Sending… ' + done + ' of ' + total + ' – please keep this page open.', true);
@@ -214,6 +216,7 @@ a{color:var(--blue)}
     };
     if ($('sendInv')) $('sendInv').onclick = function () { sendLoop('invites', this, 'pInv', 'mInv'); };
     if ($('sendRem')) $('sendRem').onclick = function () { sendLoop('reminders', this, 'pRem', 'mRem'); };
+    if ($('sendDay')) $('sendDay').onclick = function () { sendLoop('day', this, 'pDay', 'mDay'); };
     [].forEach.call(document.querySelectorAll('[data-save]'), function (b) {
       b.onclick = function () {
         var k = b.getAttribute('data-save'), v = document.querySelector('[data-key="' + k + '"]').value;

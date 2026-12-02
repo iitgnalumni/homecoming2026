@@ -81,15 +81,15 @@ h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.12;marg
   if (!ID) { app.innerHTML = '<div class="wrap"><h1>Homecoming 2026</h1><p class="sub">Please open the link from your email.</p></div>'; return; }
 
   /* ============ VOLUNTEER PHONE ============ */
-  if (vol && vol.pin && (vol.counter === 'desk' || vol.counter === 'gala')) {
-    var where = vol.counter === 'desk' ? 'Registration Desk' : 'Gala Dinner';
+  if (vol && vol.pin && (vol.counter === 'desk' || vol.counter === 'gala' || vol.counter === 'late')) {
+    var where = { desk: 'Registration Desk', late: 'Late registration', gala: 'Gala Dinner' }[vol.counter];
     var shell = function (cls, inner) {
       app.innerHTML = '<div class="vol ' + cls + '"><div class="where"><span>' + where + '</span><span>' + esc(vol.by || '') + '</span></div>' + inner +
         '<div class="foot">Scan the next QR with your camera.<br><a href="' + TEAM + '">Search by name</a> · <a href="' + TEAM + '#switch">Switch counter</a></div></div>';
     };
     var fail = function (msg) { shell('r', '<div class="big">' + esc(msg) + '</div><div class="ppl">Please call the Alumni Relations team.</div>'); };
     shell('n', '<div class="big">Checking…</div>');
-    if (vol.counter === 'desk') {
+    if (vol.counter !== 'gala') {
       post({ api: 'scan', pin: vol.pin, p: ID }).then(function (r) {
         if (!r.ok) { if (r.badPin) localStorage.removeItem('hc:vol'); return fail(r.error); }
         var ps = r.pass;
