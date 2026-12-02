@@ -98,8 +98,12 @@ a{color:var(--blue)}
 
     // ---- the steps ----
     h += '<h2>Step by step</h2><div class="card">';
-    h += step(1, d.total > 0, 'Paste the final alumni list', 'In your Excel / Google Sheet, select the whole list <b>including the heading row</b> (Name, Email, Phone, Roll No, Year…), copy, and paste below. Pasting again later only adds new people – nobody is added twice.',
-      '<textarea id="paste" placeholder="Paste here (Ctrl+V)"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="doPaste">Add these alumni</button></div><div id="mPaste" class="msg"></div>' +
+    h += step(1, d.total > 0, 'Upload the final alumni list', 'Fill the sample sheet (or use your own with the same headings: <b>Name, Email, Phone, Roll No, Year of Graduation, Discipline</b>) and upload it. Uploading again later only adds new people – nobody is added twice.',
+      '<div class="row"><a class="btn light" href="Homecoming-2026-alumni-list-sample.xlsx" download>⬇ Download sample sheet</a>' +
+      '<label class="btn" style="margin:0">⬆ Upload Excel file<input type="file" id="file" accept=".xlsx,.xls,.csv" style="display:none"></label></div>' +
+      '<div id="filePrev" class="card" style="display:none;margin-top:10px;background:#f7f7f9;box-shadow:none"></div>' +
+      '<details style="margin-top:12px"><summary class="small" style="cursor:pointer">Or copy–paste from a sheet instead</summary>' +
+      '<textarea id="paste" placeholder="Paste here (Ctrl+V) – include the heading row" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="doPaste">Add these alumni</button></div></details><div id="mPaste" class="msg"></div>' +
       (ST.testMode && d.total > 0 ? '<div class="small" style="margin-top:8px">Still holding test people? Use “Start fresh” at the bottom first.</div>' : ''));
     h += step(2, !!(s['WhatsApp group link'] && !/^\[to fill\]/i.test(s['Hostel – men'] || '[')), 'Check the details', 'WhatsApp group link, map, hostels and caretakers, volunteers – they appear in the “You’re confirmed” email. Edit them in <a href="#settings">Settings</a> below.', '');
     h += step(3, false, 'See the emails yourself', 'Sends one sample to ' + esc(ST.testEmail) + ' using the first person in the list.',
@@ -196,14 +200,63 @@ a{color:var(--blue)}
       }).catch(function () { say(msgId, 'Connection lost after ' + done + '. Press the button again – nobody gets it twice.', false); btn.disabled = false; });
     })();
   }
+  var PENDING = '';
+  function loadXlsx(cb) {
+    if (window.XLSX) return cb();
+    var sc = document.createElement('script'); sc.src = 'xlsx.full.min.js'; sc.onload = cb;
+    sc.onerror = function () { say('mPaste', 'Could not load the Excel reader – check the internet and try again.', false); };
+    document.head.appendChild(sc);
+  }
+  function addList(text, done) {
+    call({ api: 'admin.paste', text: text }).then(function (r) {
+      done && done();
+      $('filePrev').style.display = 'none';
+      say('mPaste', r.ok ? '✓ ' + r.message : r.error, r.ok && !/⚠/.test(r.message));
+      if (r.ok && !/⚠/.test(r.message)) setTimeout(load, 3000); else if (r.ok) say('mPaste', '✓ ' + r.message + '\n\nFix these in the sheet (Families tab) or in your file and upload again. Click “refresh” at the top to see the list.', false);
+    }).catch(function () { done && done(); say('mPaste', 'Connection lost – please try again. Nobody is added twice.', false); });
+  }
   function bind() {
     $('refresh').onclick = function (e) { e.preventDefault(); load(); };
     $('out').onclick = function (e) { e.preventDefault(); logout(); };
     $('q').oninput = function () { people(this.value); };
+    $('file').onchange = function () {
+      var f = this.files[0]; if (!f) return; var input = this;
+      say('mPaste', 'Reading ' + f.name + '…', true);
+      loadXlsx(function () {
+        var rd = new FileReader();
+        rd.onload = function (e) {
+          try {
+            var wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+            var ws = wb.Sheets[wb.SheetNames[0]];
+            var rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '' })
+              .map(function (r) { return r.map(function (c) { return String(c == null ? '' : c).replace(/[\t\r\n]+/g, ' ').trim(); }); })
+              .filter(function (r) { return r.join('').trim(); });
+            if (rows.length < 2) { say('mPaste', 'The first sheet of this file has no people under the heading row.', false); input.value = ''; return; }
+            var head = rows[0], hl = head.map(function (x) { return x.toLowerCase(); }), em0 = hl.findIndex(function (x) { return x.indexOf('mail') >= 0; });
+            var sample = 0; rows = [head].concat(rows.slice(1).filter(function (r) { var ex = em0 >= 0 && /@example\.com$/i.test(r[em0] || ''); if (ex) sample++; return !ex; }));
+            var people = rows.slice(1);
+            if (!people.length) { say('mPaste', 'This file only has the example rows (Asha Rao, Rahul Mehta). Replace them with your alumni and upload again.', false); input.value = ''; return; }
+            var hasName = hl.some(function (x) { return x.indexOf('name') >= 0; }), hasEmail = hl.some(function (x) { return x.indexOf('mail') >= 0; });
+            var noEmail = 0, ei = hl.findIndex(function (x) { return x.indexOf('mail') >= 0; });
+            if (ei >= 0) people.forEach(function (r) { if (!/@/.test(r[ei] || '')) noEmail++; });
+            PENDING = rows.map(function (r) { return r.join('\t'); }).join('\n');
+            $('filePrev').style.display = 'block';
+            $('filePrev').innerHTML = '<b>' + esc(f.name) + '</b> – sheet “' + esc(wb.SheetNames[0]) + '”<br><span class="small">Found <b>' + people.length + ' people</b>. Columns: ' + head.map(esc).join(', ') + (sample ? '<br>' + sample + ' example row(s) from the sample sheet left out.' : '') + '</span>' +
+              (!hasName || !hasEmail ? '<div class="msg err">Row 1 must have the headings “Name” and “Email”. Please use the sample sheet.</div>' :
+                (noEmail ? '<div class="msg err">' + noEmail + ' row(s) have no email – they will be listed after upload so you can fix them.</div>' : '') +
+                '<div class="row" style="margin-top:10px"><button class="btn green" id="doFile">Add these ' + people.length + ' alumni</button><button class="btn light" id="cancelFile">Cancel</button></div>');
+            say('mPaste', '', true);
+            if ($('doFile')) $('doFile').onclick = function () { var b = this; b.disabled = true; b.textContent = 'Adding… (about 1 minute per 500 people)'; addList(PENDING, function () { input.value = ''; }); };
+            if ($('cancelFile')) $('cancelFile').onclick = function () { $('filePrev').style.display = 'none'; input.value = ''; PENDING = ''; };
+          } catch (err) { say('mPaste', 'Could not read this file. Please save it as .xlsx and try again.', false); input.value = ''; }
+        };
+        rd.readAsArrayBuffer(f);
+      });
+    };
     $('doPaste').onclick = function () {
       var t = $('paste').value; if (!t.trim()) return say('mPaste', 'Paste the list first.', false);
       var b = this; b.disabled = true; b.textContent = 'Adding…';
-      call({ api: 'admin.paste', text: t }).then(function (r) { b.disabled = false; b.textContent = 'Add these alumni'; say('mPaste', r.ok ? r.message : r.error, r.ok && !/⚠/.test(r.message)); if (r.ok) setTimeout(load, 4000); });
+      addList(t, function () { b.disabled = false; b.textContent = 'Add these alumni'; });
     };
     [].forEach.call(document.querySelectorAll('[data-test]'), function (b) {
       b.onclick = function () { b.disabled = true; say('mTest', 'Sending…', true); call({ api: 'admin.test', what: b.getAttribute('data-test') }).then(function (r) { b.disabled = false; say('mTest', r.ok ? r.message : r.error, r.ok); }); };
