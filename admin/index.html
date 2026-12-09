@@ -124,6 +124,20 @@ a{color:var(--blue)}
         c.pending.map(function (p) { return '<tr><td>' + esc(p.name) + (p.guests ? ' +' + p.guests : '') + '</td><td>' + esc(p.roll) + '</td><td class="hide-m">' + esc(p.email) + '</td><td class="hide-m">' + esc(p.phone) + '</td><td><button class="btn sm green" data-row="approve" data-id="' + p.id + '">Approve</button></td></tr>'; }).join('') + '</table></div>';
     }
 
+    // ---- stay decisions ----
+    if (c.stayPending.length || c.stayDone.length || c.stay.Hostel) {
+      h += '<h2>Rooms – hostel or guest house</h2><div class="tiles">' + tile(c.stay.Hostel || 0, 'People in hostel') + tile(c.stay['Guest house'] || 0, 'People in guest house') + tile(c.stay.Pending || 0, 'People waiting for your decision') + '</div>';
+      h += '<div class="small" style="margin:8px 0">Alumni coming alone get the hostel automatically. Families whose guests need a room wait here – choose Hostel or Guest house (add the room number if you like) and they get the “Your stay” email.</div>';
+      if (c.stayPending.length) h += '<div class="card"><table><tr><th>Family</th><th>Needs rooms for</th><th class="hide-m">Dates</th><th>Room note (optional)</th><th></th></tr>' +
+        c.stayPending.map(function (p) { return '<tr><td>' + esc(p.name) + '<div class="small">' + (p.year ? 'Class of ' + esc(p.year) + ' · ' : '') + p.people + ' people</div></td><td class="small">' + p.rooms.map(esc).join('<br>') + '</td><td class="hide-m small">' + esc(p.arrival) + '<br>→ ' + esc(p.departure) + '</td><td><input id="note-' + p.id + '" placeholder="e.g. GH room 12"></td><td style="white-space:nowrap"><button class="btn sm green" data-stay="Guest house" data-id="' + p.id + '">Guest house</button> <button class="btn sm light" data-stay="Hostel (team)" data-id="' + p.id + '">Hostel</button></td></tr>'; }).join('') + '</table></div>';
+      if (c.stayDone.length) h += '<details class="card"><summary class="small" style="cursor:pointer">Already decided (' + c.stayDone.length + ')</summary><table>' +
+        c.stayDone.map(function (p) { return '<tr><td>' + esc(p.name) + '</td><td>' + esc(p.type === 'Hostel (team)' ? 'Hostel' : p.type) + (p.note ? ' · ' + esc(p.note) : '') + '<div class="small">' + p.people + ' people · ' + (p.mailed ? 'email sent' : 'not emailed') + '</div></td><td style="white-space:nowrap"><button class="btn sm light" data-stay="Pending" data-id="' + p.id + '">Change</button></td></tr>'; }).join('') + '</table></details>';
+    }
+    // ---- roll numbers ----
+    if (c.rollCheck.length) {
+      h += '<h2>Roll numbers to check (' + c.rollCheck.length + ')</h2><div class="card"><div class="small" style="margin-bottom:8px">These roll numbers are missing or not in your Roll Numbers list. Type the correct one and Save – or “It’s OK” to keep it. Alumni also confirm their roll number in the form.</div><table><tr><th>Name</th><th class="hide-m">Email</th><th>Roll no</th><th></th></tr>' +
+        c.rollCheck.map(function (p) { return '<tr><td>' + esc(p.name) + '<div class="small">' + (p.year ? 'Class of ' + esc(p.year) + ' · ' : '') + esc(p.check) + '</div></td><td class="hide-m small">' + esc(p.email) + '</td><td><input id="roll-' + p.id + '" value="' + esc(p.roll) + '" style="max-width:140px"></td><td style="white-space:nowrap"><button class="btn sm" data-roll="' + p.id + '">Save</button> <button class="btn sm light" data-rollok="' + p.id + '">It’s OK</button></td></tr>'; }).join('') + '</table></div>';
+    }
     // ---- numbers ----
     h += '<h2>Rooms & plates</h2><div class="tiles">' + tile(d.rooms.Male, 'Rooms – men') + tile(d.rooms.Female, 'Rooms – women') +
       M.map(function (m) { return tile(d.plates[m] + '<span style="font-size:14px;color:#6e6e73"> / ' + d.served[m] + ' served</span>', m + ' plates'); }).join('') + tile(d.arrivedPeople, 'Arrived (people)') + '</div>';
@@ -163,9 +177,10 @@ a{color:var(--blue)}
       if (p.reply === 'Not coming') return '<span class="chip c-no">Not coming</span>';
       return '<span class="chip c-g">' + (p.reminded ? 'Reminded' : p.invited ? 'Invited' : 'Not invited') + '</span>';
     };
+    var extra = function (p) { return (p.stay ? ' <span class="chip ' + (p.stay === 'Pending' ? 'c-w' : 'c-g') + '">' + esc(p.stay === 'Hostel (team)' ? 'Hostel' : p.stay === 'Pending' ? 'Room: to decide' : p.stay) + '</span>' : '') + (/Not in list|Missing/.test(p.rollCheck || '') ? ' <span class="chip c-w">Roll?</span>' : ''); };
     $('ppl').innerHTML = '<tr><th>Name</th><th class="hide-m">Email</th><th>Status</th><th class="hide-m">Plates V/N/J</th><th></th></tr>' +
       list.slice(0, 300).map(function (p) {
-        return '<tr><td>' + esc(p.name) + '<div class="small">' + esc(p.year ? 'Class of ' + p.year : '') + (p.src === 'On-spot' ? ' · on-spot' : '') + '</div></td><td class="hide-m small">' + esc(p.email) + '</td><td>' + st(p) + '</td><td class="hide-m">' + (p.reply === 'Coming' ? p.plates.join(' / ') : '') + '</td><td style="white-space:nowrap">' +
+        return '<tr><td>' + esc(p.name) + '<div class="small">' + esc(p.year ? 'Class of ' + p.year : '') + (p.src === 'On-spot' ? ' · on-spot' : '') + '</div></td><td class="hide-m small">' + esc(p.email) + '</td><td>' + st(p) + extra(p) + '</td><td class="hide-m">' + (p.reply === 'Coming' ? p.plates.join(' / ') : '') + '</td><td style="white-space:nowrap">' +
           (p.ok ? '<button class="btn sm light" data-row="resend" data-id="' + p.id + '">Resend</button> ' : '<button class="btn sm green" data-row="approve" data-id="' + p.id + '">Approve</button> ') +
           (p.arrived ? '<button class="btn sm light" data-row="undo" data-id="' + p.id + '">Undo check-in</button>' : '<button class="btn sm light" data-row="remove" data-id="' + p.id + '">Remove</button>') + '</td></tr>';
       }).join('') + (list.length > 300 ? '<tr><td colspan="5" class="small">Showing 300 of ' + list.length + ' – search to narrow.</td></tr>' : '') +
@@ -215,7 +230,25 @@ a{color:var(--blue)}
       if (r.ok && !/⚠/.test(r.message)) setTimeout(load, 3000); else if (r.ok) say('mPaste', '✓ ' + r.message + '\n\nFix these in the sheet (Families tab) or in your file and upload again. Click “refresh” at the top to see the list.', false);
     }).catch(function () { done && done(); say('mPaste', 'Connection lost – please try again. Nobody is added twice.', false); });
   }
+  function bindAdmin2() {
+    [].forEach.call(document.querySelectorAll('[data-stay]'), function (b) {
+      b.onclick = function () {
+        var id = b.getAttribute('data-id'), type = b.getAttribute('data-stay'), note = ($('note-' + id) || {}).value || '';
+        var who = (ST.counts.stayPending.concat(ST.counts.stayDone).filter(function (x) { return x.id === id; })[0] || {}).name || 'this family';
+        if (type !== 'Pending' && !confirm('Give ' + who + ' the ' + (type === 'Hostel (team)' ? 'HOSTEL' : 'GUEST HOUSE') + (note ? ' (' + note + ')' : '') + ' and email them now?')) return;
+        b.disabled = true; b.textContent = '…';
+        call({ api: 'admin.row', id: id, do: 'stay', value: { type: type, note: note } }).then(function (r) { alert(r.ok ? r.message : r.error); load(); });
+      };
+    });
+    [].forEach.call(document.querySelectorAll('[data-roll]'), function (b) {
+      b.onclick = function () { var id = b.getAttribute('data-roll'); b.disabled = true; call({ api: 'admin.row', id: id, do: 'roll', value: $('roll-' + id).value.trim() }).then(function (r) { alert(r.ok ? r.message : r.error); if (r.ok) load(); else b.disabled = false; }); };
+    });
+    [].forEach.call(document.querySelectorAll('[data-rollok]'), function (b) {
+      b.onclick = function () { var id = b.getAttribute('data-rollok'); b.disabled = true; call({ api: 'admin.row', id: id, do: 'rollok' }).then(function () { load(); }); };
+    });
+  }
   function bind() {
+    bindAdmin2();
     $('refresh').onclick = function (e) { e.preventDefault(); load(); };
     $('out').onclick = function (e) { e.preventDefault(); logout(); };
     $('q').oninput = function () { people(this.value); };
