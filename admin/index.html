@@ -177,7 +177,7 @@ a{color:var(--blue)}
       if (p.reply === 'Not coming') return '<span class="chip c-no">Not coming</span>';
       return '<span class="chip c-g">' + (p.reminded ? 'Reminded' : p.invited ? 'Invited' : 'Not invited') + '</span>';
     };
-    var extra = function (p) { return (p.stay ? ' <span class="chip ' + (p.stay === 'Pending' ? 'c-w' : 'c-g') + '">' + esc(p.stay === 'Hostel (team)' ? 'Hostel' : p.stay === 'Pending' ? 'Room: to decide' : p.stay) + '</span>' : '') + (/Not in list|Missing/.test(p.rollCheck || '') ? ' <span class="chip c-w">Roll?</span>' : ''); };
+    var extra = function (p) { return (p.stay ? ' <span class="chip ' + (p.stay === 'Pending' ? 'c-w' : 'c-g') + '">' + esc(p.stay === 'Hostel (team)' ? 'Hostel' : p.stay === 'Pending' ? 'Room: to decide' : p.stay) + '</span>' : '') + (/Not in list|Missing|belongs/.test(p.rollCheck || '') ? ' <span class="chip c-w">Roll?</span>' : ''); };
     $('ppl').innerHTML = '<tr><th>Name</th><th class="hide-m">Email</th><th>Status</th><th class="hide-m">Plates V/N/J</th><th></th></tr>' +
       list.slice(0, 300).map(function (p) {
         return '<tr><td>' + esc(p.name) + '<div class="small">' + esc(p.year ? 'Class of ' + p.year : '') + (p.src === 'On-spot' ? ' · on-spot' : '') + '</div></td><td class="hide-m small">' + esc(p.email) + '</td><td>' + st(p) + extra(p) + '</td><td class="hide-m">' + (p.reply === 'Coming' ? p.plates.join(' / ') : '') + '</td><td style="white-space:nowrap">' +
