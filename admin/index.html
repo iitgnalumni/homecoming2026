@@ -114,7 +114,11 @@ a{color:var(--blue)}
       '<button class="btn green" id="sendInv"' + (c.inviteLeft ? '' : ' disabled') + '>Send ' + c.inviteLeft + ' invitation' + (c.inviteLeft === 1 ? '' : 's') + '</button><div class="progress" id="pInv" style="display:none"><i></i></div><div id="mInv" class="msg"></div>');
     h += step(6, c.reminded > 0 && c.remindLeft === 0, 'Send the reminder (6–7 Dec)', c.remindLeft + ' invited people have not replied and not been reminded yet.',
       '<button class="btn" id="sendRem"' + (c.remindLeft ? '' : ' disabled') + '>Send ' + c.remindLeft + ' reminder' + (c.remindLeft === 1 ? '' : 's') + '</button><div class="progress" id="pRem" style="display:none"><i></i></div><div id="mRem" class="msg"></div>');
-    h += step(7, false, 'Event day: “we have started” reminder', (c.dayAt ? 'Goes out <b>by itself on ' + esc(c.dayAt) + '</b>' : 'Not scheduled (set “Event-day reminder at” in Settings)') + ' to everyone who said they are coming but has not checked in yet – their QR is not active. ' + c.dayLeft + ' people would get it right now.',
+    h += step(7, ST.autoReply && c.confirmLeft === 0 && d.coming > 0, 'Send the confirmation emails (when hostel & schedule are final)',
+      (ST.autoReply ? 'Reply emails are <b>ON</b> – new answers get “You’re confirmed” straight away. ' : 'Right now “coming” answers are <b>only collected</b> – no “You’re confirmed” email yet (people who can’t come still get the “Wish you were here” postcard). ') +
+      c.confirmLeft + ' people said “coming” and have not got their “You’re confirmed” email (QR, stay, WhatsApp) yet.<br>When the hostel and schedule details are final: fill them in Settings → check “Sample You’re confirmed” in step 3 → press Send → then turn reply emails ON so later answers get it straight away.',
+      '<div class="row"><button class="btn" id="sendConf"' + (c.confirmLeft ? '' : ' disabled') + '>Send confirmation emails</button><button class="btn light" id="autoRep">' + (ST.autoReply ? 'Turn reply emails OFF' : 'Turn reply emails ON') + '</button></div><div class="bar" id="pConf"><i></i></div><div id="mConf" class="msg"></div>');
+    h += step(8, false, 'Event day: “we have started” reminder', (c.dayAt ? 'Goes out <b>by itself on ' + esc(c.dayAt) + '</b>' : 'Not scheduled (set “Event-day reminder at” in Settings)') + ' to everyone who said they are coming but has not checked in yet – their QR is not active. ' + c.dayLeft + ' people would get it right now.',
       '<div class="row"><button class="btn light" data-test="day">Sample</button><button class="btn" id="sendDay"' + (c.dayLeft ? '' : ' disabled') + '>Send it now (' + c.dayLeft + ')</button></div><div class="progress" id="pDay" style="display:none"><i></i></div><div id="mDay" class="msg"></div>');
     h += '</div><div class="small">Emails you can still send today: ' + ST.quota + ' · Confirmation form: ' + (ST.confOpen ? 'open' : '<b>closed</b>') + ' · On-spot form: ' + (ST.spotOpen ? 'open' : '<b>closed</b>') + '</div>';
 
@@ -199,9 +203,9 @@ a{color:var(--blue)}
     });
   }
   function sendLoop(what, btn, bar, msgId) {
-    var total = what === 'invites' ? ST.counts.inviteLeft : what === 'day' ? ST.counts.dayLeft : ST.counts.remindLeft, done = 0, fails = [];
+    var total = what === 'confirmations' ? ST.counts.confirmLeft : what === 'invites' ? ST.counts.inviteLeft : what === 'day' ? ST.counts.dayLeft : ST.counts.remindLeft, done = 0, fails = [];
     var who = ST.testMode ? '\n\nTEST MODE is ON → they go to ' + ST.testEmail + ', not to alumni.' : '\n\nLIVE → ' + total + ' alumni will receive it now.';
-    if (!confirm('Send ' + total + ' ' + (what === 'invites' ? 'invitations' : what === 'day' ? 'event-day reminders' : 'reminders') + '?' + who)) return;
+    if (!confirm('Send ' + total + ' ' + (what === 'confirmations' ? '“You’re confirmed” emails' : what === 'invites' ? 'invitations' : what === 'day' ? 'event-day reminders' : 'reminders') + '?' + who)) return;
     btn.disabled = true; $(bar).style.display = 'block';
     (function next() {
       say(msgId, 'Sending… ' + done + ' of ' + total + ' – please keep this page open.', true);
@@ -302,6 +306,12 @@ a{color:var(--blue)}
     };
     if ($('sendInv')) $('sendInv').onclick = function () { sendLoop('invites', this, 'pInv', 'mInv'); };
     if ($('sendRem')) $('sendRem').onclick = function () { sendLoop('reminders', this, 'pRem', 'mRem'); };
+    if ($('sendConf')) $('sendConf').onclick = function () { sendLoop('confirmations', this, 'pConf', 'mConf'); };
+    if ($('autoRep')) $('autoRep').onclick = function () {
+      var on = !ST.autoReply;
+      if (!confirm(on ? 'Turn reply emails ON?\n\nFrom now on, everyone who says “coming” gets “You’re confirmed” straight away.' : 'Turn reply emails OFF?\n\n“Coming” answers will only be collected (no “You’re confirmed” email).')) return;
+      call({ api: 'admin.set', key: 'Reply emails after the form', value: on ? 'YES' : 'NO' }).then(function (r) { if (!r.ok) alert(r.error); load(); });
+    };
     if ($('sendDay')) $('sendDay').onclick = function () { sendLoop('day', this, 'pDay', 'mDay'); };
     [].forEach.call(document.querySelectorAll('[data-save]'), function (b) {
       b.onclick = function () {
