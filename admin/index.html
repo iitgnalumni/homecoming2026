@@ -143,7 +143,8 @@ a{color:var(--blue)}
       h += '<div class="banner" style="background:#eef6ee;color:#1e5b2e">🔒 Nothing on this section emails anyone – except the two <b>Send</b> buttons at the bottom, and they show you exactly who gets it first.</div>';
       h += '<div class="small" style="margin:8px 0">The hostel is for <b>alumni only</b>. Rule: coming alone (or guests not staying) → <b>hostel</b>. Families whose guests stay → <b>guest house</b> in class order <b>' + esc(P.prio) + '</b> – within a class, families bringing a <b>spouse, child or parent</b> come before those bringing friends, then first replies first – until the ' + P.ghRooms + ' rooms are full (1 room = 2 adults + 1 child). Classes not in that list, and families once the guest house is full → <b>alumnus in hostel, guests arrange their stay outside</b> (their email says so politely). Change the order or the number of rooms in Settings (“Guest house priority”, “Guest house rooms”).</div>';
       h += '<div class="tiles">' + tile(P.ghUsed + '<span style="font-size:14px;color:#6e6e73"> / ' + P.ghRooms + '</span>', 'Guest house rooms used') + tile(ghL.length, 'Families in guest house (' + sumP(ghL) + ' people)') + tile(hoL.filter(function (x) { return x.me; }).length, 'Alumni in hostel') + tile(hoL.reduce(function (t, x) { return t + (x.outside || 0); }, 0), 'Guests to stay outside') + tile(peL.length, 'New families to plan') + '</div>';
-      h += '<div class="row" style="margin:10px 0"><button class="btn" id="planRooms">' + (peL.length ? '▶ Plan rooms now (' + peL.length + ' new famil' + (peL.length === 1 ? 'y' : 'ies') + ')' : '↻ Re-plan rooms') + '</button><span class="small" style="align-self:center">No emails. Families you moved by hand, or already emailed, stay where they are.</span></div><div id="mPlan" class="msg"></div>';
+      h += '<div class="row" style="margin:10px 0"><button class="btn" id="planRooms">' + (peL.length ? '▶ Plan rooms now (' + peL.length + ' new famil' + (peL.length === 1 ? 'y' : 'ies') + ')' : '↻ Re-plan rooms') + '</button><span class="small" style="align-self:center">No emails. Families you moved by hand, or already emailed, stay where they are.</span></div><div id="mPlan" class="msg"></div>' +
+        '<div class="row" style="margin:4px 0 12px"><button class="btn light" id="prHostel">🖨️ Print hostel list</button><button class="btn light" id="dlHostel">⬇ Hostel list (Excel)</button><button class="btn light" id="prGH">🖨️ Print guest house list</button><button class="btn light" id="dlGH">⬇ Guest house list (Excel)</button></div>';
       if (peL.length) h += '<div class="small" style="color:#b25e00">Not planned yet: ' + peL.map(function (x) { return esc(x.name) + ' (' + esc(x.year || '?') + ')'; }).join(', ') + '</div>';
       var rels = function (x) {
         if (!x.rels || !x.rels.length) return '';
@@ -274,6 +275,53 @@ a{color:var(--blue)}
         call({ api: 'admin.row', id: id, do: 'stay', value: { type: type } }).then(function (r) { if (!r.ok) alert(r.error); load(); });
       };
     });
+    var hostelRows = function () {
+      var l = ST.counts.plan.Hostel.filter(function (x) { return x.me; }).slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+      return { men: l.filter(function (x) { return x.gender === 'Male'; }), women: l.filter(function (x) { return x.gender === 'Female'; }), other: l.filter(function (x) { return x.gender !== 'Male' && x.gender !== 'Female'; }) };
+    };
+    var ghRows = function () { return ST.counts.plan['Guest house'].slice().sort(function (a, b) { return (parseInt(a.year, 10) || 9999) - (parseInt(b.year, 10) || 9999) || a.name.localeCompare(b.name); }); };
+    var printDoc = function (title, body) {
+      var w = window.open('', '_blank'); if (!w) { alert('Please allow pop-ups for this page to print.'); return; }
+      var today = new Date().toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + title + '</title><style>body{font:12px Arial,sans-serif;margin:24px;color:#111}h1{font-size:18px;margin:0 0 2px}h2{font-size:14px;margin:18px 0 6px;padding:4px 8px;background:#eee}.sub{color:#555;margin-bottom:10px}table{border-collapse:collapse;width:100%;page-break-inside:auto}th,td{border:1px solid #999;padding:5px 6px;text-align:left;vertical-align:top}th{background:#f3f3f3}tr{page-break-inside:avoid}.blank{width:90px}.noprint{margin-bottom:14px}@media print{.noprint{display:none}h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>' +
+        '<div class="noprint"><button onclick="window.print()" style="font-size:14px;padding:8px 16px">🖨️ Print</button></div><h1>' + title + '</h1><div class="sub">Homecoming 2026 · IIT Gandhinagar · 19–20 December · list as on ' + today + '</div>' + body + '</body></html>');
+      w.document.close();
+    };
+    var csv = function (name, rows) {
+      var t = '\ufeff' + rows.map(function (r) { return r.map(function (c) { c = String(c == null ? '' : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\r\n');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    };
+    var hostelTable = function (l) {
+      return '<table><tr><th>#</th><th>Name</th><th>Class</th><th>Gender</th><th>Phone</th><th>Arrives</th><th>Leaves</th><th class="blank">Room no.</th></tr>' +
+        l.map(function (x, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(x.name) + '</td><td>' + esc(x.year) + '</td><td>' + esc(x.gender || '–') + '</td><td>' + esc(x.phone) + '</td><td>' + esc(x.arrival) + '</td><td>' + esc(x.departure) + '</td><td></td></tr>'; }).join('') + '</table>';
+    };
+    if ($('prHostel')) $('prHostel').onclick = function () {
+      var g = hostelRows(), n = g.men.length + g.women.length + g.other.length;
+      printDoc('Hostel list – alumni (' + n + ')', '<div class="sub">Men: ' + g.men.length + ' · Women: ' + g.women.length + (g.other.length ? ' · Gender not given: ' + g.other.length : '') + '</div>' +
+        '<h2>MEN (' + g.men.length + ')</h2>' + hostelTable(g.men) + '<h2>WOMEN (' + g.women.length + ')</h2>' + hostelTable(g.women) + (g.other.length ? '<h2>GENDER NOT GIVEN (' + g.other.length + ')</h2>' + hostelTable(g.other) : ''));
+    };
+    if ($('dlHostel')) $('dlHostel').onclick = function () {
+      var g = hostelRows(), rows = [['Hostel', 'Name', 'Class', 'Gender', 'Phone', 'Arrives', 'Leaves', 'Room no.']];
+      [['Men', g.men], ['Women', g.women], ['Gender not given', g.other]].forEach(function (p) { p[1].forEach(function (x) { rows.push([p[0], x.name, x.year, x.gender, x.phone, x.arrival, x.departure, '']); }); });
+      csv('Homecoming-2026-hostel-list.csv', rows);
+    };
+    if ($('prGH')) $('prGH').onclick = function () {
+      var l = ghRows(), rooms = l.reduce(function (t, x) { return t + x.rooms; }, 0), ppl = l.reduce(function (t, x) { return t + x.people; }, 0);
+      printDoc('Guest house list (' + l.length + ' families · ' + ppl + ' people · ' + rooms + ' rooms)',
+        '<table><tr><th>#</th><th>Alumnus</th><th>Class</th><th>Phone</th><th>Staying (name · relation · gender)</th><th>Adults / children</th><th>Rooms</th><th>Arrives</th><th>Leaves</th><th class="blank">Room no(s).</th></tr>' +
+        l.map(function (x, i) {
+          var who = (x.me ? '<b>' + esc(x.name) + '</b> · alumnus · ' + esc(x.gender || '–') + '<br>' : '') + x.glist.map(function (g) { return esc(g.name) + ' · ' + esc(g.rel) + ' · ' + esc(g.gender || '–'); }).join('<br>');
+          return '<tr><td>' + (i + 1) + '</td><td>' + esc(x.name) + '</td><td>' + esc(x.year) + '</td><td>' + esc(x.phone) + '</td><td>' + who + '</td><td>' + x.adults + (x.kids ? ' + ' + x.kids + ' child' + (x.kids > 1 ? 'ren' : '') : '') + '</td><td>' + x.rooms + '</td><td>' + esc(x.arrival) + '</td><td>' + esc(x.departure) + '</td><td>' + esc(x.note || '') + '</td></tr>';
+        }).join('') + '</table>');
+    };
+    if ($('dlGH')) $('dlGH').onclick = function () {
+      var rows = [['Alumnus', 'Class', 'Phone', 'Person staying', 'Relation', 'Gender', 'Adults', 'Children', 'Rooms', 'Arrives', 'Leaves', 'Room no(s).']];
+      ghRows().forEach(function (x) {
+        var list = (x.me ? [{ name: x.name, rel: 'Alumnus', gender: x.gender }] : []).concat(x.glist);
+        list.forEach(function (g, k) { rows.push([k ? '' : x.name, k ? '' : x.year, k ? '' : x.phone, g.name, g.rel, g.gender, k ? '' : x.adults, k ? '' : x.kids, k ? '' : x.rooms, k ? '' : x.arrival, k ? '' : x.departure, k ? '' : (x.note || '')]); });
+      });
+      csv('Homecoming-2026-guest-house-list.csv', rows);
+    };
     if ($('planRooms')) $('planRooms').onclick = function () {
       var b = this; b.disabled = true; say('mPlan', 'Planning… (no emails)', true);
       call({ api: 'admin.plan' }).then(function (r) { say('mPlan', r.ok ? r.message : r.error, r.ok); setTimeout(load, 1500); });
