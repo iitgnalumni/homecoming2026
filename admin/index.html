@@ -280,10 +280,10 @@ a{color:var(--blue)}
       return { men: l.filter(function (x) { return x.gender === 'Male'; }), women: l.filter(function (x) { return x.gender === 'Female'; }), other: l.filter(function (x) { return x.gender !== 'Male' && x.gender !== 'Female'; }) };
     };
     var ghRows = function () { return ST.counts.plan['Guest house'].slice().sort(function (a, b) { return (parseInt(a.year, 10) || 9999) - (parseInt(b.year, 10) || 9999) || a.name.localeCompare(b.name); }); };
-    var printDoc = function (title, body) {
+    var printDoc = function (title, body, landscape) {
       var w = window.open('', '_blank'); if (!w) { alert('Please allow pop-ups for this page to print.'); return; }
       var today = new Date().toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-      w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + title + '</title><style>body{font:12px Arial,sans-serif;margin:24px;color:#111}h1{font-size:18px;margin:0 0 2px}h2{font-size:14px;margin:18px 0 6px;padding:4px 8px;background:#eee}.sub{color:#555;margin-bottom:10px}table{border-collapse:collapse;width:100%;page-break-inside:auto}th,td{border:1px solid #999;padding:5px 6px;text-align:left;vertical-align:top}th{background:#f3f3f3}tr{page-break-inside:avoid}.blank{width:90px}.noprint{margin-bottom:14px}@media print{.noprint{display:none}h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>' +
+      w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + title + '</title><style>' + (landscape ? '@page{size:A4 landscape;margin:12mm}' : '@page{size:A4;margin:12mm}') + 'body{font:12px Arial,sans-serif;margin:24px;color:#111}h1{font-size:18px;margin:0 0 2px}h2{font-size:14px;margin:18px 0 6px;padding:4px 8px;background:#eee}.sub{color:#555;margin-bottom:10px}table{border-collapse:collapse;width:100%;page-break-inside:auto}th,td{border:1px solid #999;padding:5px 6px;text-align:left;vertical-align:top}th{background:#f3f3f3}tr{page-break-inside:avoid}.blank{width:90px}.noprint{margin-bottom:14px}@media print{.noprint{display:none}h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>' +
         '<div class="noprint"><button onclick="window.print()" style="font-size:14px;padding:8px 16px">🖨️ Print</button></div><h1>' + title + '</h1><div class="sub">Homecoming 2026 · IIT Gandhinagar · 19–20 December · list as on ' + today + '</div>' + body + '</body></html>');
       w.document.close();
     };
@@ -312,7 +312,7 @@ a{color:var(--blue)}
         l.map(function (x, i) {
           var who = (x.me ? '<b>' + esc(x.name) + '</b> · alumnus · ' + esc(x.gender || '–') + '<br>' : '') + x.glist.map(function (g) { return esc(g.name) + ' · ' + esc(g.rel) + ' · ' + esc(g.gender || '–'); }).join('<br>');
           return '<tr><td>' + (i + 1) + '</td><td>' + esc(x.name) + '</td><td>' + esc(x.year) + '</td><td>' + esc(x.phone) + '</td><td>' + who + '</td><td>' + x.adults + (x.kids ? ' + ' + x.kids + ' child' + (x.kids > 1 ? 'ren' : '') : '') + '</td><td>' + x.rooms + '</td><td>' + esc(x.arrival) + '</td><td>' + esc(x.departure) + '</td><td>' + esc(x.note || '') + '</td></tr>';
-        }).join('') + '</table>');
+        }).join('') + '</table>', true);
     };
     if ($('dlGH')) $('dlGH').onclick = function () {
       var rows = [['Alumnus', 'Class', 'Phone', 'Person staying', 'Relation', 'Gender', 'Adults', 'Children', 'Rooms', 'Arrives', 'Leaves', 'Room no(s).']];
