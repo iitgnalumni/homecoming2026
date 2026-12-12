@@ -133,8 +133,10 @@ a{color:var(--blue)}
     // ---- rooms: guest house & hostel (nothing is emailed from here unless you press a Send button) ----
     var P = c.plan, cls = function (y) { return y ? 'Class of ' + esc(y) : 'Class ?'; };
     if (P && (P.Hostel.length || P['Guest house'].length || P.Pending.length)) {
-      var ghL = P['Guest house'], hoL = P.Hostel, peL = P.Pending;
-      var hoFam = hoL.filter(function (x) { return x.guests > 0; }), hoAlone = hoL.filter(function (x) { return !x.guests; });
+      var rk = function (y) { y = parseInt(y, 10); var g = String(P.prio || '').split(/[;,\n]/); for (var i = 0; i < g.length; i++) { var m = g[i].match(/(\d{4})\s*(?:-|–|to)\s*(\d{4})/), o = g[i].match(/(\d{4})/); if (m && y >= +m[1] && y <= +m[2]) return i; if (!m && o && y === +o[1]) return i; } return 99; };
+      var byRk = function (a, b) { return rk(a.year) - rk(b.year) || String(a.year).localeCompare(String(b.year)) || a.name.localeCompare(b.name); };
+      var ghL = P['Guest house'].slice().sort(byRk), hoL = P.Hostel, peL = P.Pending;
+      var hoFam = hoL.filter(function (x) { return x.guests > 0; }).sort(byRk), hoAlone = hoL.filter(function (x) { return !x.guests; });
       var sumP = function (l) { return l.reduce(function (t, x) { return t + x.people; }, 0); };
       var unsentH = hoL.filter(function (x) { return !x.mailed; }), unsentG = ghL.filter(function (x) { return !x.mailed; });
       h += '<h2>Rooms – guest house &amp; hostel</h2>';
