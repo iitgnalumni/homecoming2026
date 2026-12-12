@@ -130,14 +130,36 @@ a{color:var(--blue)}
         c.pending.map(function (p) { return '<tr><td>' + esc(p.name) + (p.guests ? ' +' + p.guests : '') + '</td><td>' + esc(p.roll) + '</td><td class="hide-m">' + esc(p.email) + '</td><td class="hide-m">' + esc(p.phone) + '</td><td><button class="btn sm green" data-row="approve" data-id="' + p.id + '">Approve</button></td></tr>'; }).join('') + '</table></div>';
     }
 
-    // ---- stay decisions ----
-    if (c.stayPending.length || c.stayDone.length || c.stay.Hostel) {
-      h += '<h2>Rooms – hostel or guest house</h2><div class="tiles">' + tile(c.stay.Hostel || 0, 'People in hostel') + tile(c.stay['Guest house'] || 0, 'People in guest house') + tile(c.stay.Pending || 0, 'People waiting for your decision') + '</div>';
-      h += '<div class="small" style="margin:8px 0">Alumni coming alone get the hostel automatically. Families whose guests need a room wait here – choose Hostel or Guest house (add the room number if you like) and they get the “Your stay” email.</div>';
-      if (c.stayPending.length) h += '<div class="card"><table><tr><th>Family</th><th>Needs rooms for</th><th class="hide-m">Dates</th><th>Room note (optional)</th><th></th></tr>' +
-        c.stayPending.map(function (p) { return '<tr><td>' + esc(p.name) + '<div class="small">' + (p.year ? 'Class of ' + esc(p.year) + ' · ' : '') + p.people + ' people</div></td><td class="small">' + p.rooms.map(esc).join('<br>') + '</td><td class="hide-m small">' + esc(p.arrival) + '<br>→ ' + esc(p.departure) + '</td><td><input id="note-' + p.id + '" placeholder="e.g. GH room 12"></td><td style="white-space:nowrap"><button class="btn sm green" data-stay="Guest house" data-id="' + p.id + '">Guest house</button> <button class="btn sm light" data-stay="Hostel (team)" data-id="' + p.id + '">Hostel</button></td></tr>'; }).join('') + '</table></div>';
-      if (c.stayDone.length) h += '<details class="card"><summary class="small" style="cursor:pointer">Already decided (' + c.stayDone.length + ')</summary><table>' +
-        c.stayDone.map(function (p) { return '<tr><td>' + esc(p.name) + '</td><td>' + esc(p.type === 'Hostel (team)' ? 'Hostel' : p.type) + (p.note ? ' · ' + esc(p.note) : '') + '<div class="small">' + p.people + ' people · ' + (p.mailed ? 'email sent' : 'not emailed') + '</div></td><td style="white-space:nowrap"><button class="btn sm light" data-stay="Pending" data-id="' + p.id + '">Change</button></td></tr>'; }).join('') + '</table></details>';
+    // ---- rooms: guest house & hostel (nothing is emailed from here unless you press a Send button) ----
+    var P = c.plan, cls = function (y) { return y ? 'Class of ' + esc(y) : 'Class ?'; };
+    if (P && (P.Hostel.length || P['Guest house'].length || P.Pending.length)) {
+      var ghL = P['Guest house'], hoL = P.Hostel, peL = P.Pending;
+      var hoFam = hoL.filter(function (x) { return x.guests > 0; }), hoAlone = hoL.filter(function (x) { return !x.guests; });
+      var sumP = function (l) { return l.reduce(function (t, x) { return t + x.people; }, 0); };
+      var unsentH = hoL.filter(function (x) { return !x.mailed; }), unsentG = ghL.filter(function (x) { return !x.mailed; });
+      h += '<h2>Rooms – guest house &amp; hostel</h2>';
+      h += '<div class="banner" style="background:#eef6ee;color:#1e5b2e">🔒 Nothing on this section emails anyone – except the two <b>Send</b> buttons at the bottom, and they show you exactly who gets it first.</div>';
+      h += '<div class="small" style="margin:8px 0">Rule: coming alone (or guests not staying) → <b>hostel</b>. Families whose guests stay → <b>guest house</b> in class order <b>' + esc(P.prio) + '</b> (first replies first) until the ' + P.ghRooms + ' rooms are full (1 room = 2 adults + 1 child). Classes not in that list, and families once the guest house is full → hostel. Change the order or the number of rooms in Settings (“Guest house priority”, “Guest house rooms”).</div>';
+      h += '<div class="tiles">' + tile(P.ghUsed + '<span style="font-size:14px;color:#6e6e73"> / ' + P.ghRooms + '</span>', 'Guest house rooms used') + tile(ghL.length, 'Families in guest house (' + sumP(ghL) + ' people)') + tile(sumP(hoL), 'People in hostel') + tile(peL.length, 'New families to plan') + '</div>';
+      h += '<div class="row" style="margin:10px 0"><button class="btn" id="planRooms">' + (peL.length ? '▶ Plan rooms now (' + peL.length + ' new famil' + (peL.length === 1 ? 'y' : 'ies') + ')' : '↻ Re-plan rooms') + '</button><span class="small" style="align-self:center">No emails. Families you moved by hand, or already emailed, stay where they are.</span></div><div id="mPlan" class="msg"></div>';
+      if (peL.length) h += '<div class="small" style="color:#b25e00">Not planned yet: ' + peL.map(function (x) { return esc(x.name) + ' (' + esc(x.year || '?') + ')'; }).join(', ') + '</div>';
+      var row = function (x, btn) {
+        return '<tr><td>' + esc(x.name) + '<div class="small">' + cls(x.year) + (x.by === 'team' ? ' · moved by you' : '') + '</div></td><td class="small">' + x.adults + ' adult' + (x.adults === 1 ? '' : 's') + (x.kids ? ' + ' + x.kids + ' child' + (x.kids === 1 ? '' : 'ren') : '') + '</td><td class="small">' + (btn === 'ho' ? x.rooms + ' room' + (x.rooms === 1 ? '' : 's') : esc(x.reason || '')) + '</td><td class="small">' + (x.mailed ? '<span class="chip c-ok">emailed</span>' : '<span class="chip c-g">not emailed</span>') + '</td><td style="white-space:nowrap">' +
+          (btn === 'ho' ? '<button class="btn sm light" data-mv="Hostel" data-id="' + x.id + '">→ Move to hostel</button>' : '<button class="btn sm light" data-mv="Guest house" data-id="' + x.id + '">→ Move to guest house</button>') +
+          (x.by === 'team' ? ' <button class="btn sm light" data-mv="auto" data-id="' + x.id + '" title="Let the rule decide again">↺</button>' : '') + '</td></tr>';
+      };
+      h += '<div class="card"><div class="t" style="margin-bottom:6px">🏡 Guest house (' + ghL.length + ' families · ' + P.ghUsed + '/' + P.ghRooms + ' rooms)</div>' + (ghL.length ? '<table><tr><th>Family</th><th>People</th><th>Rooms</th><th>Email</th><th></th></tr>' + ghL.map(function (x) { return row(x, 'ho'); }).join('') + '</table>' : '<div class="small">Nobody yet – press “Plan rooms now”.</div>') + '</div>';
+      h += '<div class="card"><div class="t" style="margin-bottom:6px">🏠 Hostel – families with guests (' + hoFam.length + ')</div>' + (hoFam.length ? '<table><tr><th>Family</th><th>People</th><th>Why hostel</th><th>Email</th><th></th></tr>' + hoFam.map(function (x) { return row(x, 'gh'); }).join('') + '</table>' : '<div class="small">None.</div>') + '</div>';
+      h += '<details class="card"><summary class="t" style="cursor:pointer">🏠 Hostel – coming alone (' + hoAlone.length + ' people) – tap to see names</summary><div class="small" style="margin-top:8px;line-height:1.9">' + hoAlone.map(function (x) { return esc(x.name) + ' <span style="color:#999">(' + esc(x.year || '?') + ')</span>' + (x.mailed ? ' ✓' : ''); }).join(' · ') + '</div></details>';
+      // send
+      var lst = function (l) { return l.map(function (x) { return esc(x.name) + ' <span style="color:#999">(' + esc(x.email) + ')</span>'; }).join('<br>'); };
+      h += '<div class="card"><div class="t">✉️ Send the “Your stay” emails (only when you are ready)</div><div class="small" style="margin:4px 0 10px">Each family gets it once. Fill the hostel / guest house details in Settings first – they are written into the email.</div>' +
+        '<details style="margin-bottom:8px"><summary class="small" style="cursor:pointer">See who gets the HOSTEL email (' + unsentH.length + ')</summary><div class="small" style="margin-top:6px;max-height:220px;overflow:auto">' + (lst(unsentH) || 'Nobody') + '</div></details>' +
+        (P.filled ? '' : '<div class="small" style="color:#b3261e">Hostel details are not filled in Settings yet – the hostel button is blocked until then.</div>') +
+        '<button class="btn" id="sendHostel"' + (unsentH.length && P.filled ? '' : ' disabled') + '>Send hostel email to ' + unsentH.length + '</button><div class="progress" id="pHo" style="display:none"><i></i></div><div id="mHo" class="msg"></div>' +
+        '<details style="margin:14px 0 8px"><summary class="small" style="cursor:pointer">See who gets the GUEST HOUSE email (' + unsentG.length + ')</summary><div class="small" style="margin-top:6px;max-height:220px;overflow:auto">' + (lst(unsentG) || 'Nobody') + '</div></details>' +
+        (P.ghFilled ? '' : '<div class="small" style="color:#b3261e">Guest house details are not filled in Settings yet – the guest house button is blocked until then.</div>') +
+        '<button class="btn" id="sendGH"' + (unsentG.length && P.ghFilled ? '' : ' disabled') + '>Send guest house email to ' + unsentG.length + '</button><div class="progress" id="pGH" style="display:none"><i></i></div><div id="mGH" class="msg"></div></div>';
     }
     // ---- roll numbers ----
     if (c.rollCheck.length) {
@@ -183,7 +205,7 @@ a{color:var(--blue)}
       if (p.reply === 'Not coming') return '<span class="chip c-no">Not coming</span>';
       return '<span class="chip c-g">' + (p.reminded ? 'Reminded' : p.invited ? 'Invited' : 'Not invited') + '</span>';
     };
-    var extra = function (p) { return (p.stay ? ' <span class="chip ' + (p.stay === 'Pending' ? 'c-w' : 'c-g') + '">' + esc(p.stay === 'Hostel (team)' ? 'Hostel' : p.stay === 'Pending' ? 'Room: to decide' : p.stay) + '</span>' : '') + (/Not in list|Missing|belongs/.test(p.rollCheck || '') ? ' <span class="chip c-w">Roll?</span>' : ''); };
+    var extra = function (p) { return (p.stay ? ' <span class="chip ' + (p.stay === 'Pending' ? 'c-w' : 'c-g') + '">' + esc(p.stay === 'Hostel (team)' ? 'Hostel' : p.stay === 'Pending' ? 'Room: to plan' : p.stay) + '</span>' : '') + (/Not in list|Missing|belongs/.test(p.rollCheck || '') ? ' <span class="chip c-w">Roll?</span>' : ''); };
     $('ppl').innerHTML = '<tr><th>Name</th><th class="hide-m">Email</th><th>Status</th><th class="hide-m">Plates V/N/J</th><th></th></tr>' +
       list.slice(0, 300).map(function (p) {
         return '<tr><td>' + esc(p.name) + '<div class="small">' + esc(p.year ? 'Class of ' + p.year : '') + (p.src === 'On-spot' ? ' · on-spot' : '') + '</div></td><td class="hide-m small">' + esc(p.email) + '</td><td>' + st(p) + extra(p) + '</td><td class="hide-m">' + (p.reply === 'Coming' ? p.plates.join(' / ') : '') + '</td><td style="white-space:nowrap">' +
@@ -237,15 +259,34 @@ a{color:var(--blue)}
     }).catch(function () { done && done(); say('mPaste', 'Connection lost – please try again. Nobody is added twice.', false); });
   }
   function bindAdmin2() {
-    [].forEach.call(document.querySelectorAll('[data-stay]'), function (b) {
+    [].forEach.call(document.querySelectorAll('[data-mv]'), function (b) {
       b.onclick = function () {
-        var id = b.getAttribute('data-id'), type = b.getAttribute('data-stay'), note = ($('note-' + id) || {}).value || '';
-        var who = (ST.counts.stayPending.concat(ST.counts.stayDone).filter(function (x) { return x.id === id; })[0] || {}).name || 'this family';
-        if (type !== 'Pending' && !confirm('Give ' + who + ' the ' + (type === 'Hostel (team)' ? 'HOSTEL' : 'GUEST HOUSE') + (note ? ' (' + note + ')' : '') + ' and email them now?')) return;
+        var id = b.getAttribute('data-id'), type = b.getAttribute('data-mv');
         b.disabled = true; b.textContent = '…';
-        call({ api: 'admin.row', id: id, do: 'stay', value: { type: type, note: note } }).then(function (r) { alert(r.ok ? r.message : r.error); load(); });
+        call({ api: 'admin.row', id: id, do: 'stay', value: { type: type } }).then(function (r) { if (!r.ok) alert(r.error); load(); });
       };
     });
+    if ($('planRooms')) $('planRooms').onclick = function () {
+      var b = this; b.disabled = true; say('mPlan', 'Planning… (no emails)', true);
+      call({ api: 'admin.plan' }).then(function (r) { say('mPlan', r.ok ? r.message : r.error, r.ok); setTimeout(load, 1500); });
+    };
+    var stayLoop = function (group, btn, bar, msgId) {
+      var P = ST.counts.plan, l = P[group].filter(function (x) { return !x.mailed; });
+      if (!confirm('Send the “Your stay” email (' + group.toUpperCase() + ') to these ' + l.length + ' people now?\n\n' + l.slice(0, 40).map(function (x) { return '• ' + x.name; }).join('\n') + (l.length > 40 ? '\n… and ' + (l.length - 40) + ' more' : '') + (ST.testMode ? '\n\nTEST MODE is ON → emails go to ' + ST.testEmail : '\n\nLIVE – real alumni will receive it.'))) return;
+      btn.disabled = true; $(bar).style.display = 'block'; var done = 0, fails = [];
+      (function next() {
+        say(msgId, 'Sending… ' + done + ' of ' + l.length + ' – keep this page open.', true);
+        call({ api: 'admin.sendstay', group: group }).then(function (r) {
+          if (!r.ok) { say(msgId, r.error, false); btn.disabled = false; return; }
+          done += r.sent; fails = fails.concat(r.failed || []);
+          $(bar).firstChild.style.width = Math.min(100, Math.round(100 * done / Math.max(1, l.length))) + '%';
+          if (r.left > 0 && r.sent > 0) return next();
+          say(msgId, '✓ ' + done + ' sent.' + (fails.length ? '\nFailed: ' + fails.join('; ') : ''), !fails.length); setTimeout(load, 2500);
+        }).catch(function () { say(msgId, 'Connection lost after ' + done + '. Press again – nobody gets it twice.', false); btn.disabled = false; });
+      })();
+    };
+    if ($('sendHostel')) $('sendHostel').onclick = function () { stayLoop('Hostel', this, 'pHo', 'mHo'); };
+    if ($('sendGH')) $('sendGH').onclick = function () { stayLoop('Guest house', this, 'pGH', 'mGH'); };
     [].forEach.call(document.querySelectorAll('[data-roll]'), function (b) {
       b.onclick = function () { var id = b.getAttribute('data-roll'); b.disabled = true; call({ api: 'admin.row', id: id, do: 'roll', value: $('roll-' + id).value.trim() }).then(function (r) { alert(r.ok ? r.message : r.error); if (r.ok) load(); else b.disabled = false; }); };
     });
