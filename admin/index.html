@@ -181,7 +181,7 @@ a{color:var(--blue)}
         (P.filled ? '' : '<div class="small" style="color:#b3261e">Hostel details are not filled in Settings yet – the hostel button is blocked until then.</div>') +
         '<button class="btn" id="sendHostel"' + (unsentH.length && P.filled ? '' : ' disabled') + '>Send hostel email to ' + unsentH.length + '</button><div class="progress" id="pHo" style="display:none"><i></i></div><div id="mHo" class="msg"></div>' +
         '<details style="margin:14px 0 8px"><summary class="small" style="cursor:pointer">See who gets the GUEST HOUSE email (' + unsentG.length + ')</summary><div class="small" style="margin-top:6px;max-height:220px;overflow:auto">' + (lst(unsentG) || 'Nobody') + '</div></details>' +
-        (P.ghFilled ? '' : '<div class="small" style="color:#b3261e">Guest house details are not filled in Settings yet – the guest house button is blocked until then.</div>') +
+        (P.ghFilled ? '' : '<div class="small" style="color:#b3261e">Fill these in Settings first – the guest house email is locked until then: <b>' + esc((P.ghMissing || []).join(', ')) + '</b></div>') +
         '<button class="btn" id="sendGH"' + (unsentG.length && P.ghFilled ? '' : ' disabled') + '>Send guest house email to ' + unsentG.length + '</button><div class="progress" id="pGH" style="display:none"><i></i></div><div id="mGH" class="msg"></div></div>';
     }
     // ---- roll numbers ----
