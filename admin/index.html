@@ -55,7 +55,7 @@ a{color:var(--blue)}
 <script>
 (function () {
   var API = 'https://script.google.com/macros/s/AKfycbz6yrBIFZ-q1KVqZTVjfxIZUhDS1V9a8cXxQsRqFp6qXWPO_7-auGIAE-ZAH5X6L3o_0w/exec';
-  var app = document.getElementById('app'), PIN = '', ST = null, PEOPLE = [];
+  var app = document.getElementById('app'), PIN = '', ST = null, PEOPLE = [], ARR = [];
   try { PIN = sessionStorage.getItem('hc:admin') || localStorage.getItem('hc:admin') || ''; } catch (e) {}
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function call(o) { o.pin = PIN; return fetch(API, { method: 'POST', body: JSON.stringify(o) }).then(function (r) { return r.json(); }); }
@@ -83,7 +83,7 @@ a{color:var(--blue)}
     app.innerHTML = head + '<p class="sub">Loading…</p>';
     Promise.all([call({ api: 'admin.status' }), call({ api: 'admin.people' })]).then(function (r) {
       if (!r[0].ok) return r[0].badPin ? (logout(), login(r[0].error)) : (app.innerHTML = head + '<p class="err">' + esc(r[0].error) + '</p>');
-      ST = r[0]; PEOPLE = r[1].people || []; draw();
+      ST = r[0]; PEOPLE = r[1].people || []; ARR = r[1].arrivalOrder || []; draw();
     }).catch(function () { app.innerHTML = head + '<p class="err">No internet – <a href="#" onclick="location.reload()">try again</a>.</p>'; });
   }
 
@@ -194,6 +194,7 @@ a{color:var(--blue)}
       M.map(function (m) { return tile(d.plates[m] + '<span style="font-size:14px;color:#6e6e73"> / ' + d.served[m] + ' served</span>', m + ' plates'); }).join('') + tile(d.arrivedPeople, 'Arrived (people)') + '</div>';
 
     // ---- people ----
+    h += '<h2>Main gate list</h2><div class="card"><div class="small" style="margin-bottom:8px">Everyone who said “coming”, sorted by arrival – earliest first. Name, roll number, class, phone, arrival date &amp; time, number of people and guest names – for the main gate team. Always the latest answers.</div><div class="row"><button class="btn" id="prGate">🖨️ Print main gate list</button><button class="btn light" id="dlGate">⬇ Main gate list (Excel)</button></div></div>';
     h += '<h2>Everyone</h2><div class="card"><input id="q" placeholder="Search name, email, phone, roll no…"><div style="overflow-x:auto"><table id="ppl"></table></div></div>';
 
     // ---- settings ----
@@ -390,8 +391,35 @@ a{color:var(--blue)}
       b.onclick = function () { var id = b.getAttribute('data-rollok'); b.disabled = true; call({ api: 'admin.row', id: id, do: 'rollok' }).then(function () { load(); }); };
     });
   }
+  function gateRows() {
+    var rank = function (a) { var i = ARR.indexOf(a); return i < 0 ? 999 : i; };
+    return PEOPLE.filter(function (p) { return p.reply === 'Coming'; }).slice().sort(function (a, b) { return rank(a.arrival) - rank(b.arrival) || String(a.arrival).localeCompare(String(b.arrival)) || a.name.localeCompare(b.name); })
+      .map(function (p) { var parts = String(p.arrival || '').split('·'); return { p: p, date: (parts[0] || 'Not given').trim(), time: (parts[1] || '').trim() }; });
+  }
+  function bindGate() {
+    if ($('prGate')) $('prGate').onclick = function () {
+      var rows = gateRows(), groups = [], cur = null, total = 0;
+      rows.forEach(function (r) { var k = r.p.arrival || 'Arrival not given'; if (!cur || cur.k !== k) { cur = { k: k, l: [] }; groups.push(cur); } cur.l.push(r); total += (+r.p.people || 1); });
+      var n = 0, body = '<div class="sub">' + rows.length + ' alumni · ' + total + ' people in total (with guests)</div>' + groups.map(function (g) {
+        var ppl = g.l.reduce(function (t, r) { return t + (+r.p.people || 1); }, 0);
+        return '<h2>' + esc(g.k) + ' – ' + g.l.length + ' alumni, ' + ppl + ' people</h2><table><tr><th>#</th><th>Name</th><th>Roll no.</th><th>Class</th><th>Phone</th><th>Arrival</th><th>People</th><th>Guests with them</th><th class="blank">✓ Entered</th></tr>' +
+          g.l.map(function (r) { n++; return '<tr><td>' + n + '</td><td><b>' + esc(r.p.name) + '</b></td><td>' + esc(String(r.p.roll || '').replace(/^\'/, '')) + '</td><td>' + esc(r.p.year) + '</td><td>' + esc(String(r.p.phone || '').replace(/^\'/, '')) + '</td><td>' + esc(r.date) + (r.time ? ', ' + esc(r.time) : '') + '</td><td>' + (r.p.people || 1) + '</td><td>' + esc((r.p.guestList || []).join(', ')) + '</td><td></td></tr>'; }).join('') + '</table>';
+      }).join('');
+      var w = window.open('', '_blank'); if (!w) { alert('Please allow pop-ups for this page to print.'); return; }
+      var today = new Date().toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Main gate list</title><style>@page{size:A4 landscape;margin:10mm}body{font:12px Arial,sans-serif;margin:20px;color:#111}h1{font-size:18px;margin:0 0 2px}h2{font-size:13px;margin:16px 0 6px;padding:4px 8px;background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sub{color:#555;margin-bottom:8px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top}th{background:#f3f3f3}tr{page-break-inside:avoid}.blank{width:70px}@media print{.noprint{display:none}}</style></head><body><div class="noprint" style="margin-bottom:12px"><button onclick="window.print()" style="font-size:14px;padding:8px 16px">🖨️ Print</button></div><h1>Homecoming 2026 – Main gate list (alumni arriving)</h1><div class="sub">IIT Gandhinagar · 19–20 December 2026 · sorted by arrival · list as on ' + today + ' · Alumni Relations: Devender Singh +91 70159 51966</div>' + body + '</body></html>');
+      w.document.close();
+    };
+    if ($('dlGate')) $('dlGate').onclick = function () {
+      var rows = [['#', 'Arrival date', 'Arrival time', 'Name', 'Roll no.', 'Class', 'Phone', 'People (total)', 'Guests with them', 'Leaving', 'Entered ✓']];
+      gateRows().forEach(function (r, i) { rows.push([i + 1, r.date, r.time, r.p.name, String(r.p.roll || '').replace(/^'/, ''), r.p.year, String(r.p.phone || '').replace(/^'/, ''), r.p.people || 1, (r.p.guestList || []).join(', '), String(r.p.departure || '').replace(/\s*·\s*/, ', '), '']); });
+      var t = '\ufeff' + rows.map(function (r) { return r.map(function (c) { c = String(c == null ? '' : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\r\n');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/csv;charset=utf-8' })); a.download = 'Homecoming-2026-main-gate-list.csv'; document.body.appendChild(a); a.click(); a.remove();
+    };
+  }
   function bind() {
     bindAdmin2();
+    bindGate();
     $('refresh').onclick = function (e) { e.preventDefault(); load(); };
     $('out').onclick = function (e) { e.preventDefault(); logout(); };
     $('q').oninput = function () { people(this.value); };
