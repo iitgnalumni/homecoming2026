@@ -153,7 +153,7 @@ a{color:var(--blue)}
       };
       var row = function (x, btn) {
         return '<tr><td>' + esc(x.name) + '<div class="small">' + cls(x.year) + (x.paid === 'Confirmed' ? ' · <b>PAID</b>' : x.by === 'team' ? ' · moved by you' : '') + '</div></td><td class="small">' + (btn === 'gh' ? (x.me ? 'Alumnus in hostel' : 'Alumnus not staying') + (x.outside ? '<br><b style="color:#b25e00">' + x.outside + ' guest' + (x.outside === 1 ? '' : 's') + ' outside</b>' : '') : x.adults + ' adult' + (x.adults === 1 ? '' : 's') + (x.kids ? ' + ' + x.kids + ' child' + (x.kids === 1 ? '' : 'ren') : '')) + rels(x) + '</td><td class="small">' + (btn === 'ho' ? x.rooms + ' room' + (x.rooms === 1 ? '' : 's') : esc(x.reason || '')) + '</td><td class="small">' + (x.mailed ? '<span class="chip c-ok">emailed</span>' : '<span class="chip c-g">not emailed</span>') + '</td><td style="white-space:nowrap">' +
-          (btn === 'ho' ? '<button class="btn sm light" data-mv="Hostel" data-id="' + x.id + '" data-name="' + esc(x.name) + '">→ Alumnus to hostel only</button>' : '<button class="btn sm light" data-mv="Guest house" data-id="' + x.id + '">→ Move to guest house</button>') +
+          (x.mailed ? '' : '<button class="btn sm" data-st1="' + x.id + '" data-name="' + esc(x.name) + '" data-ty="' + (btn === 'ho' ? 'GUEST HOUSE' : 'HOSTEL') + '">✉ Send stay</button> ') + (btn === 'ho' ? '<button class="btn sm light" data-mv="Hostel" data-id="' + x.id + '" data-name="' + esc(x.name) + '">→ Alumnus to hostel only</button>' : '<button class="btn sm light" data-mv="Guest house" data-id="' + x.id + '">→ Move to guest house</button>') +
           (x.by === 'team' ? ' <button class="btn sm light" data-mv="auto" data-id="' + x.id + '" title="Let the rule decide again">↺</button>' : '') + '</td></tr>';
       };
       h += '<div class="card"><div class="t" style="margin-bottom:6px">🏡 Guest house (' + ghL.length + ' families · ' + P.ghUsed + '/' + P.ghRooms + ' rooms)</div>' + (ghL.length ? '<table><tr><th>Family</th><th>People</th><th>Rooms</th><th>Email</th><th></th></tr>' + ghL.map(function (x) { return row(x, 'ho'); }).join('') + '</table>' : '<div class="small">Nobody yet – press “Plan rooms now”.</div>') + '</div>';
@@ -232,7 +232,9 @@ a{color:var(--blue)}
     $('ppl').innerHTML = '<tr><th>Name</th><th class="hide-m">Email</th><th>Status</th><th class="hide-m">Plates V/N/J</th><th></th></tr>' +
       list.slice(0, 300).map(function (p) {
         return '<tr><td>' + esc(p.name) + '<div class="small">' + esc(p.year ? 'Class of ' + p.year : '') + (p.src === 'On-spot' ? ' · on-spot' : '') + '</div></td><td class="hide-m small">' + esc(p.email) + '</td><td>' + st(p) + extra(p) + '</td><td class="hide-m">' + (p.reply === 'Coming' ? p.plates.join(' / ') : '') + '</td><td style="white-space:nowrap">' +
-          (p.ok ? '<button class="btn sm light" data-row="resend" data-id="' + p.id + '">Resend</button> ' : '<button class="btn sm green" data-row="approve" data-id="' + p.id + '">Approve</button> ') +
+          (p.reply === 'Coming' && p.ok ? '<button class="btn sm' + (p.confSent ? ' light' : '') + '" data-row="confirm1" data-id="' + p.id + '" title="' + (p.confSent ? 'Sent ' + esc(p.confSent) : 'Not sent yet') + '">✉ Confirmation' + (p.confSent ? ' ✓' : '') + '</button> ' : '') +
+          (p.stayMail ? '<button class="btn sm' + (p.staySent ? ' light' : '') + '" data-row="stay1" data-id="' + p.id + '" title="' + (p.staySent ? 'Sent ' + esc(p.staySent) : 'Not sent yet') + '">✉ Stay' + (p.staySent ? ' ✓' : '') + '</button> ' : '') +
+          (p.ok ? (p.reply === 'Coming' ? '' : '<button class="btn sm light" data-row="resend" data-id="' + p.id + '">Resend</button> ') : '<button class="btn sm green" data-row="approve" data-id="' + p.id + '">Approve</button> ') +
           (p.arrived ? '<button class="btn sm light" data-row="undo" data-id="' + p.id + '">Undo check-in</button>' : '<button class="btn sm light" data-row="remove" data-id="' + p.id + '">Remove</button>') + '</td></tr>';
       }).join('') + (list.length > 300 ? '<tr><td colspan="5" class="small">Showing 300 of ' + list.length + ' – search to narrow.</td></tr>' : '') +
       (!list.length ? '<tr><td colspan="5" class="small">Nobody yet.</td></tr>' : '');
@@ -242,7 +244,9 @@ a{color:var(--blue)}
     [].forEach.call(document.querySelectorAll('[data-row]'), function (b) {
       b.onclick = function () {
         var what = b.getAttribute('data-row'), id = b.getAttribute('data-id'), p = PEOPLE.filter(function (x) { return x.id === id; })[0] || { name: 'this person' };
-        var q = { resend: 'Send the email again to ' + p.name + '?' + (ST.testMode ? '' : ' (LIVE – it reaches them.)'), undo: 'Undo check-in and Gala for ' + p.name + '?', remove: 'Remove ' + p.name + ' from the list?', approve: 'Approve ' + p.name + ' and email their pass?' }[what];
+        var q = { resend: 'Send the email again to ' + p.name + '?' + (ST.testMode ? '' : ' (LIVE – it reaches them.)'), undo: 'Undo check-in and Gala for ' + p.name + '?', remove: 'Remove ' + p.name + ' from the list?', approve: 'Approve ' + p.name + ' and email their pass?',
+          confirm1: (p.confSent ? 'ALREADY SENT on ' + p.confSent + '.\n\nSend “You’re confirmed” AGAIN to ' : 'Send “You’re confirmed” (QR pass, WhatsApp link, stay) to ') + p.name + ' only?' + (ST.testMode ? '\n\nTEST MODE → goes to ' + ST.testEmail : '\n\nLIVE – it reaches them.'),
+          stay1: (p.staySent ? 'ALREADY SENT on ' + p.staySent + '.\n\nSend the stay email AGAIN to ' : 'Send the stay email (' + (p.stay === 'Guest house' ? 'GUEST HOUSE' : 'HOSTEL') + ') to ') + p.name + ' only?' + (ST.testMode ? '\n\nTEST MODE → goes to ' + ST.testEmail : '\n\nLIVE – it reaches them.') }[what];
         if (!confirm(q)) return;
         b.disabled = true; b.textContent = '…';
         call({ api: 'admin.row', id: id, do: what }).then(function (r) { alert(r.ok ? r.message : r.error); load(); });
@@ -307,8 +311,8 @@ a{color:var(--blue)}
       var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
     };
     var hostelTable = function (l) {
-      return '<table><tr><th>#</th><th>Name</th><th>Class</th><th>Gender</th><th>Phone</th><th>Arrives</th><th>Leaves</th><th class="blank">Room no.</th></tr>' +
-        l.map(function (x, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(x.name) + '</td><td>' + esc(x.year) + '</td><td>' + esc(x.gender || '–') + '</td><td>' + esc(x.phone) + '</td><td>' + esc(x.arrival) + '</td><td>' + esc(x.departure) + '</td><td></td></tr>'; }).join('') + '</table>';
+      return '<table><tr><th>#</th><th>Name</th><th>Roll no.</th><th>Class</th><th>Gender</th><th>Phone</th><th>Arrives</th><th>Leaves</th><th class="blank">Room no.</th></tr>' +
+        l.map(function (x, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(x.name) + '</td><td>' + esc(x.roll || '') + '</td><td>' + esc(x.year) + '</td><td>' + esc(x.gender || '–') + '</td><td>' + esc(x.phone) + '</td><td>' + esc(x.arrival) + '</td><td>' + esc(x.departure) + '</td><td></td></tr>'; }).join('') + '</table>';
     };
     if ($('prHostel')) $('prHostel').onclick = function () {
       var g = hostelRows(), n = g.men.length + g.women.length + g.other.length;
@@ -316,24 +320,24 @@ a{color:var(--blue)}
         '<h2>MEN (' + g.men.length + ')</h2>' + hostelTable(g.men) + '<h2>WOMEN (' + g.women.length + ')</h2>' + hostelTable(g.women) + (g.other.length ? '<h2>GENDER NOT GIVEN (' + g.other.length + ')</h2>' + hostelTable(g.other) : ''));
     };
     if ($('dlHostel')) $('dlHostel').onclick = function () {
-      var g = hostelRows(), rows = [['Hostel', 'Name', 'Class', 'Gender', 'Phone', 'Arrives', 'Leaves', 'Room no.']];
-      [['Men', g.men], ['Women', g.women], ['Gender not given', g.other]].forEach(function (p) { p[1].forEach(function (x) { rows.push([p[0], x.name, x.year, x.gender, x.phone, x.arrival, x.departure, '']); }); });
+      var g = hostelRows(), rows = [['Hostel', 'Name', 'Roll no.', 'Class', 'Gender', 'Phone', 'Arrives', 'Leaves', 'Room no.']];
+      [['Men', g.men], ['Women', g.women], ['Gender not given', g.other]].forEach(function (p) { p[1].forEach(function (x) { rows.push([p[0], x.name, x.roll || '', x.year, x.gender, x.phone, x.arrival, x.departure, '']); }); });
       csv('Homecoming-2026-hostel-list.csv', rows);
     };
     if ($('prGH')) $('prGH').onclick = function () {
       var l = ghRows(), rooms = l.reduce(function (t, x) { return t + x.rooms; }, 0), ppl = l.reduce(function (t, x) { return t + x.people; }, 0);
       printDoc('Guest house list (' + l.length + ' families · ' + ppl + ' people · ' + rooms + ' rooms)',
-        '<table><tr><th>#</th><th>Alumnus</th><th>Class</th><th>Phone</th><th>Staying (name · relation · gender)</th><th>Adults / children</th><th>Rooms</th><th>Arrives</th><th>Leaves</th><th class="blank">Room no(s).</th></tr>' +
+        '<table><tr><th>#</th><th>Alumnus</th><th>Roll no.</th><th>Class</th><th>Phone</th><th>Staying (name · relation · gender)</th><th>Adults / children</th><th>Rooms</th><th>Arrives</th><th>Leaves</th><th class="blank">Room no(s).</th></tr>' +
         l.map(function (x, i) {
           var who = (x.me ? '<b>' + esc(x.name) + '</b> · alumnus · ' + esc(x.gender || '–') + '<br>' : '') + x.glist.map(function (g) { return esc(g.name) + ' · ' + esc(g.rel) + ' · ' + esc(g.gender || '–'); }).join('<br>');
-          return '<tr><td>' + (i + 1) + '</td><td>' + esc(x.name) + (x.paid === 'Confirmed' ? '<br><b>PAID</b>' : '') + '</td><td>' + esc(x.year) + '</td><td>' + esc(x.phone) + '</td><td>' + who + '</td><td>' + x.adults + (x.kids ? ' + ' + x.kids + ' child' + (x.kids > 1 ? 'ren' : '') : '') + '</td><td>' + x.rooms + '</td><td>' + esc(x.arrival) + '</td><td>' + esc(x.departure) + '</td><td>' + esc(x.note || '') + '</td></tr>';
+          return '<tr><td>' + (i + 1) + '</td><td>' + esc(x.name) + (x.paid === 'Confirmed' ? '<br><b>PAID</b>' : '') + '</td><td>' + esc(x.roll || '') + '</td><td>' + esc(x.year) + '</td><td>' + esc(x.phone) + '</td><td>' + who + '</td><td>' + x.adults + (x.kids ? ' + ' + x.kids + ' child' + (x.kids > 1 ? 'ren' : '') : '') + '</td><td>' + x.rooms + '</td><td>' + esc(x.arrival) + '</td><td>' + esc(x.departure) + '</td><td>' + esc(x.note || '') + '</td></tr>';
         }).join('') + '</table>', true);
     };
     if ($('dlGH')) $('dlGH').onclick = function () {
-      var rows = [['Alumnus', 'Paid', 'Class', 'Phone', 'Person staying', 'Relation', 'Gender', 'Adults', 'Children', 'Rooms', 'Arrives', 'Leaves', 'Room no(s).']];
+      var rows = [['Alumnus', 'Roll no.', 'Paid', 'Class', 'Phone', 'Person staying', 'Relation', 'Gender', 'Adults', 'Children', 'Rooms', 'Arrives', 'Leaves', 'Room no(s).']];
       ghRows().forEach(function (x) {
         var list = (x.me ? [{ name: x.name, rel: 'Alumnus', gender: x.gender }] : []).concat(x.glist);
-        list.forEach(function (g, k) { rows.push([k ? '' : x.name, k ? '' : (x.paid === 'Confirmed' ? 'PAID' : ''), k ? '' : x.year, k ? '' : x.phone, g.name, g.rel, g.gender, k ? '' : x.adults, k ? '' : x.kids, k ? '' : x.rooms, k ? '' : x.arrival, k ? '' : x.departure, k ? '' : (x.note || '')]); });
+        list.forEach(function (g, k) { rows.push([k ? '' : x.name, k ? '' : (x.roll || ''), k ? '' : (x.paid === 'Confirmed' ? 'PAID' : ''), k ? '' : x.year, k ? '' : x.phone, g.name, g.rel, g.gender, k ? '' : x.adults, k ? '' : x.kids, k ? '' : x.rooms, k ? '' : x.arrival, k ? '' : x.departure, k ? '' : (x.note || '')]); });
       });
       csv('Homecoming-2026-guest-house-list.csv', rows);
     };
@@ -351,6 +355,13 @@ a{color:var(--blue)}
       var b = this; b.disabled = true; say('mPaid', 'Sending…', true);
       call({ api: 'admin.paidsend', ids: picks.map(function (c) { return c.value; }) }).then(function (r) { say('mPaid', r.ok ? '✓ ' + r.sent + ' sent.' + (r.failed && r.failed.length ? ' Failed: ' + r.failed.join('; ') : '') : r.error, r.ok); setTimeout(load, 2500); });
     };
+    [].forEach.call(document.querySelectorAll('[data-st1]'), function (b) {
+      b.onclick = function () {
+        if (!confirm('Send the stay email (' + b.getAttribute('data-ty') + ') to ' + b.getAttribute('data-name') + ' only?' + (ST.testMode ? '\n\nTEST MODE → goes to ' + ST.testEmail : '\n\nLIVE – it reaches them.'))) return;
+        b.disabled = true; b.textContent = '…';
+        call({ api: 'admin.row', id: b.getAttribute('data-st1'), do: 'stay1' }).then(function (r) { alert(r.ok ? r.message : r.error); load(); });
+      };
+    });
     if ($('planRooms')) $('planRooms').onclick = function () {
       var b = this; b.disabled = true; say('mPlan', 'Planning… (no emails)', true);
       call({ api: 'admin.plan' }).then(function (r) { say('mPlan', r.ok ? r.message : r.error, r.ok); setTimeout(load, 1500); });
