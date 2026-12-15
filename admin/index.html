@@ -183,6 +183,10 @@ a{color:var(--blue)}
         '<details style="margin:14px 0 8px"><summary class="small" style="cursor:pointer">See who gets the GUEST HOUSE email (' + unsentG.length + ')</summary><div class="small" style="margin-top:6px;max-height:220px;overflow:auto">' + (lst(unsentG) || 'Nobody') + '</div></details>' +
         (P.ghFilled ? '' : '<div class="small" style="color:#b3261e">Fill these in Settings first – the guest house email is locked until then: <b>' + esc((P.ghMissing || []).join(', ')) + '</b></div>') +
         '<button class="btn" id="sendGH"' + (unsentG.length && P.ghFilled ? '' : ' disabled') + '>Send guest house email to ' + unsentG.length + '</button><div class="progress" id="pGH" style="display:none"><i></i></div><div id="mGH" class="msg"></div></div>';
+      var NS = P['No stay'] || [], unsentN = NS.filter(function (x) { return !x.mailed; });
+      h += '<div class="card"><div class="t">✉️ Not staying on campus – pass (QR), schedule &amp; WhatsApp link</div><div class="small" style="margin:4px 0 10px">For alumni who are coming but do not need a room. A simple letter with their QR, the schedule PDF and the WhatsApp group link. Each person gets it once. ' + (NS.length - unsentN.length) + ' of ' + NS.length + ' already sent.</div>' +
+        '<details style="margin-bottom:8px"><summary class="small" style="cursor:pointer">See who gets it (' + unsentN.length + ')</summary><div class="small" style="margin-top:6px;max-height:220px;overflow:auto">' + (lst(unsentN) || 'Nobody') + '</div></details>' +
+        '<button class="btn" id="sendNS"' + (unsentN.length ? '' : ' disabled') + '>Send to ' + unsentN.length + ' (not staying)</button><div class="progress" id="pNS" style="display:none"><i></i></div><div id="mNS" class="msg"></div></div>';
     }
     // ---- roll numbers ----
     if (c.rollCheck.length) {
@@ -369,7 +373,7 @@ a{color:var(--blue)}
     };
     var stayLoop = function (group, btn, bar, msgId) {
       var P = ST.counts.plan, l = P[group].filter(function (x) { return !x.mailed; });
-      if (!confirm('Send the “Your stay” email (' + group.toUpperCase() + ') to these ' + l.length + ' people now?\n\n' + l.slice(0, 40).map(function (x) { return '• ' + x.name; }).join('\n') + (l.length > 40 ? '\n… and ' + (l.length - 40) + ' more' : '') + (ST.testMode ? '\n\nTEST MODE is ON → emails go to ' + ST.testEmail : '\n\nLIVE – real alumni will receive it.'))) return;
+      if (!confirm((group === 'No stay' ? 'Send the pass + schedule + WhatsApp email (NOT STAYING)' : 'Send the “Your stay” email (' + group.toUpperCase() + ')') + ' to these ' + l.length + ' people now?\n\n' + l.slice(0, 40).map(function (x) { return '• ' + x.name; }).join('\n') + (l.length > 40 ? '\n… and ' + (l.length - 40) + ' more' : '') + (ST.testMode ? '\n\nTEST MODE is ON → emails go to ' + ST.testEmail : '\n\nLIVE – real alumni will receive it.'))) return;
       btn.disabled = true; $(bar).style.display = 'block'; var done = 0, fails = [];
       (function next() {
         say(msgId, 'Sending… ' + done + ' of ' + l.length + ' – keep this page open.', true);
@@ -384,6 +388,7 @@ a{color:var(--blue)}
     };
     if ($('sendHostel')) $('sendHostel').onclick = function () { stayLoop('Hostel', this, 'pHo', 'mHo'); };
     if ($('sendGH')) $('sendGH').onclick = function () { stayLoop('Guest house', this, 'pGH', 'mGH'); };
+    if ($('sendNS')) $('sendNS').onclick = function () { stayLoop('No stay', this, 'pNS', 'mNS'); };
     [].forEach.call(document.querySelectorAll('[data-roll]'), function (b) {
       b.onclick = function () { var id = b.getAttribute('data-roll'); b.disabled = true; call({ api: 'admin.row', id: id, do: 'roll', value: $('roll-' + id).value.trim() }).then(function (r) { alert(r.ok ? r.message : r.error); if (r.ok) load(); else b.disabled = false; }); };
     });
