@@ -198,6 +198,7 @@ a{color:var(--blue)}
       M.map(function (m) { return tile(d.plates[m] + '<span style="font-size:14px;color:#6e6e73"> / ' + d.served[m] + ' served</span>', m + ' plates'); }).join('') + tile(d.arrivedPeople, 'Arrived (people)') + '</div>';
 
     // ---- people ----
+    h += '<h2>Automatic emails – 18 & 19 Dec</h2><div class="card" id="dayBox"><div class="small">Loading…</div></div>';
     h += '<h2>Main gate list</h2><div class="card"><div class="small" style="margin-bottom:8px">Everyone who said “coming”, sorted by arrival – earliest first. Name, roll number, class, phone, arrival date &amp; time, number of people and guest names – for the main gate team. Always the latest answers.</div><div class="row"><button class="btn" id="prGate">🖨️ Print main gate list</button><button class="btn light" id="dlGate">⬇ Main gate list (Excel)</button></div></div>';
     h += '<h2>Everyone</h2><div class="card"><input id="q" placeholder="Search name, email, phone, roll no…"><div style="overflow-x:auto"><table id="ppl"></table></div></div>';
 
@@ -422,9 +423,36 @@ a{color:var(--blue)}
       var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/csv;charset=utf-8' })); a.download = 'Homecoming-2026-main-gate-list.csv'; document.body.appendChild(a); a.click(); a.remove();
     };
   }
+  function dayDraw() {
+    var box = $('dayBox'); if (!box) return;
+    call({ api: 'admin.daystatus' }).then(function (r) {
+      if (!r.ok) { box.innerHTML = '<div class="small">' + esc(r.error) + '</div>'; return; }
+      var col = { Scheduled: '#1e5f3a', Sending: '#1e5f3a', Done: '#555', Paused: '#b3261e', 'Missed (time passed)': '#b3261e' };
+      box.innerHTML = '<div class="small" style="margin-bottom:10px">These go out <b>by themselves</b> at the time shown (within 5 minutes), each person at most once. ' + (ST && ST.testMode ? '<b>TEST MODE is ON</b> – they would go to ' + esc(ST.testEmail) + '.' : 'LIVE – real alumni receive them.') + '</div>' +
+        '<div class="row" style="margin-bottom:10px"><b style="color:' + (r.all ? '#1e5f3a' : '#b3261e') + '">' + (r.all ? '● All automatic emails are ON' : '⏸ ALL PAUSED') + '</b> <button class="btn sm ' + (r.all ? 'light' : 'green') + '" id="dayAll">' + (r.all ? 'Pause all' : 'Resume all') + '</button></div>' +
+        '<div style="overflow-x:auto"><table><tr><th>Email</th><th>When</th><th>Status</th><th>Sent</th><th>Would get it now</th><th></th></tr>' +
+        r.mails.map(function (m) {
+          return '<tr><td><b>' + esc(m.title) + '</b><div class="small">' + esc(m.who) + '</div></td>' +
+            '<td><input id="dt-' + m.key + '" value="' + esc(m.at) + '" style="width:150px"> <button class="btn sm light" data-dsave="' + m.key + '">Save</button></td>' +
+            '<td style="color:' + (col[m.state] || '#333') + ';font-weight:600">' + esc(m.state) + '</td><td>' + m.sent + '</td><td>' + m.now + '</td>' +
+            '<td style="white-space:nowrap"><button class="btn sm light" data-don="' + m.key + '" data-v="' + (m.on ? 0 : 1) + '">' + (m.on ? 'Pause' : 'Resume') + '</button> <button class="btn sm" data-dsend="' + m.key + '" data-n="' + m.now + '" data-t="' + esc(m.title) + '"' + (m.now ? '' : ' disabled') + '>Send now</button></td></tr>';
+        }).join('') + '</table></div>';
+      $('dayAll').onclick = function () { call({ api: 'admin.daymail', key: 'all', on: !r.all }).then(function (x) { alert(x.ok ? x.message : x.error); dayDraw(); }); };
+      [].forEach.call(box.querySelectorAll('[data-dsave]'), function (b) { b.onclick = function () { var k = b.getAttribute('data-dsave'); call({ api: 'admin.daymail', key: k, at: $('dt-' + k).value.trim() }).then(function (x) { alert(x.ok ? x.message : x.error); dayDraw(); }); }; });
+      [].forEach.call(box.querySelectorAll('[data-don]'), function (b) { b.onclick = function () { call({ api: 'admin.daymail', key: b.getAttribute('data-don'), on: b.getAttribute('data-v') === '1' }).then(function (x) { alert(x.ok ? x.message : x.error); dayDraw(); }); }; });
+      [].forEach.call(box.querySelectorAll('[data-dsend]'), function (b) {
+        b.onclick = function () {
+          if (!confirm('Send “' + b.getAttribute('data-t') + '” NOW to ' + b.getAttribute('data-n') + ' people?' + (ST && ST.testMode ? '\n\nTEST MODE → goes to ' + ST.testEmail : '\n\nLIVE – real alumni will receive it.'))) return;
+          b.disabled = true; b.textContent = 'Sending…';
+          (function next() { call({ api: 'admin.daysend', key: b.getAttribute('data-dsend') }).then(function (x) { if (x.ok && x.left > 0 && x.sent > 0) return next(); alert(x.ok ? '✓ Sent ' + x.sent + (x.failed && x.failed.length ? '\nFailed: ' + x.failed.join('; ') : '') : x.error); dayDraw(); }); })();
+        };
+      });
+    }).catch(function () { box.innerHTML = '<div class="small">Could not load – refresh the page.</div>'; });
+  }
   function bind() {
     bindAdmin2();
     bindGate();
+    dayDraw();
     $('refresh').onclick = function (e) { e.preventDefault(); load(); };
     $('out').onclick = function (e) { e.preventDefault(); logout(); };
     $('q').oninput = function () { people(this.value); };
