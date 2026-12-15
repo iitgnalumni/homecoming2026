@@ -126,8 +126,8 @@ a{color:var(--blue)}
 
     // ---- walk-ins ----
     if (c.pending.length) {
-      h += '<h2>Walk-ins waiting for approval</h2><div class="card"><table><tr><th>Name</th><th>Roll no</th><th class="hide-m">Email</th><th class="hide-m">Phone</th><th></th></tr>' +
-        c.pending.map(function (p) { return '<tr><td>' + esc(p.name) + (p.guests ? ' +' + p.guests : '') + '</td><td>' + esc(p.roll) + '</td><td class="hide-m">' + esc(p.email) + '</td><td class="hide-m">' + esc(p.phone) + '</td><td><button class="btn sm green" data-row="approve" data-id="' + p.id + '">Approve</button></td></tr>'; }).join('') + '</table></div>';
+      h += '<h2>On-spot – NOT verified (' + c.pending.length + ')</h2><div class="card"><div class="small" style="margin-bottom:8px">These people filled the on-spot form, but their roll number and name do not match our alumni records. They got <b>no email</b>, volunteers <b>cannot see them</b>, and they get <b>no food</b> at the Gala. Click <b>Approve</b> only after you have checked they are genuine alumni – their pass and event details are then emailed to them.</div><table><tr><th>Name</th><th>Roll no</th><th>Why held</th><th class="hide-m">Email</th><th class="hide-m">Phone</th><th></th></tr>' +
+        c.pending.map(function (p) { return '<tr><td>' + esc(p.name) + (p.guests ? ' +' + p.guests : '') + '</td><td>' + esc(p.roll) + '</td><td class="small">' + esc(p.why || '') + '</td><td class="hide-m">' + esc(p.email) + '</td><td class="hide-m">' + esc(p.phone) + '</td><td><button class="btn sm green" data-row="approve" data-id="' + p.id + '">Approve</button></td></tr>'; }).join('') + '</table></div>';
     }
 
     // ---- rooms: guest house & hostel (nothing is emailed from here unless you press a Send button) ----
@@ -393,7 +393,7 @@ a{color:var(--blue)}
   }
   function gateRows() {
     var rank = function (a) { var i = ARR.indexOf(a); return i < 0 ? 999 : i; };
-    return PEOPLE.filter(function (p) { return p.reply === 'Coming'; }).slice().sort(function (a, b) { return rank(a.arrival) - rank(b.arrival) || String(a.arrival).localeCompare(String(b.arrival)) || a.name.localeCompare(b.name); })
+    return PEOPLE.filter(function (p) { return p.reply === 'Coming' && p.verified !== false; }).slice().sort(function (a, b) { return rank(a.arrival) - rank(b.arrival) || String(a.arrival).localeCompare(String(b.arrival)) || a.name.localeCompare(b.name); })
       .map(function (p) { var parts = String(p.arrival || '').split('·'); return { p: p, date: (parts[0] || 'Not given').trim(), time: (parts[1] || '').trim() }; });
   }
   function bindGate() {
