@@ -199,6 +199,7 @@ a{color:var(--blue)}
 
     // ---- people ----
     h += '<h2>Automatic emails – 18 & 19 Dec</h2><div class="card" id="dayBox"><div class="small">Loading…</div></div>';
+    h += '<h2>WhatsApp group messages</h2><div class="card" id="waBox"><div class="small">Loading…</div></div>';
     h += '<h2>Main gate list</h2><div class="card"><div class="small" style="margin-bottom:8px">Everyone who said “coming”, sorted by arrival – earliest first. Name, roll number, class, phone, arrival date &amp; time, number of people and guest names – for the main gate team. Always the latest answers.</div><div class="row"><button class="btn" id="prGate">🖨️ Print main gate list</button><button class="btn light" id="dlGate">⬇ Main gate list (Excel)</button></div></div>';
     h += '<h2>Everyone</h2><div class="card"><input id="q" placeholder="Search name, email, phone, roll no…"><div style="overflow-x:auto"><table id="ppl"></table></div></div>';
 
@@ -449,10 +450,27 @@ a{color:var(--blue)}
       });
     }).catch(function () { box.innerHTML = '<div class="small">Could not load – refresh the page.</div>'; });
   }
+  function waDraw() {
+    var box = $('waBox'); if (!box) return;
+    call({ api: 'admin.wastatus' }).then(function (r) {
+      if (!r.ok) { box.innerHTML = '<div class="small">' + esc(r.error) + '</div>'; return; }
+      box.innerHTML = '<div class="small" style="margin-bottom:10px">WhatsApp does not allow automatic posting into a group, so these are ready to post: tap <b>Open in WhatsApp</b>, choose the Homecoming group, press Send. 5 minutes before each time, the Alumni Relations inbox also gets a reminder email with the same button.</div>' +
+        '<div class="row" style="margin-bottom:10px"><b style="color:' + (r.on ? '#1e5f3a' : '#b3261e') + '">' + (r.on ? '● Reminder emails ON' : '⏸ Reminder emails PAUSED') + '</b> <button class="btn sm light" id="waOn">' + (r.on ? 'Pause reminders' : 'Resume reminders') + '</button></div>' +
+        r.msgs.map(function (m, i) {
+          var d = m.at.slice(8, 10) + ' Dec, ' + m.at.slice(11);
+          return '<div style="border-top:1px solid #eee;padding:10px 0"><b>' + esc(d) + ' · ' + esc(m.title) + '</b>' + (m.reminded ? ' <span class="small" style="color:#1e5f3a">✓ reminded ' + esc(m.reminded) + '</span>' : '') +
+            '<div style="white-space:pre-wrap;background:#e7fbe9;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:14px">' + esc(m.text) + '</div>' +
+            '<a class="btn sm green" target="_blank" href="' + esc(m.link) + '">Open in WhatsApp</a> <button class="btn sm light" data-wacopy="' + i + '">Copy text</button></div>';
+        }).join('');
+      $('waOn').onclick = function () { call({ api: 'admin.waset', on: !r.on }).then(function (x) { alert(x.ok ? x.message : x.error); waDraw(); }); };
+      [].forEach.call(box.querySelectorAll('[data-wacopy]'), function (b) { b.onclick = function () { navigator.clipboard.writeText(r.msgs[+b.getAttribute('data-wacopy')].text).then(function () { b.textContent = 'Copied ✓'; }); }; });
+    }).catch(function () { box.innerHTML = '<div class="small">Could not load – refresh the page.</div>'; });
+  }
   function bind() {
     bindAdmin2();
     bindGate();
     dayDraw();
+    waDraw();
     $('refresh').onclick = function (e) { e.preventDefault(); load(); };
     $('out').onclick = function (e) { e.preventDefault(); logout(); };
     $('q').oninput = function () { people(this.value); };
