@@ -200,6 +200,7 @@ a{color:var(--blue)}
     // ---- people ----
     h += '<h2>Automatic emails – 18 & 19 Dec</h2><div class="card" id="dayBox"><div class="small">Loading…</div></div>';
     h += '<h2>WhatsApp group messages</h2><div class="card" id="waBox"><div class="small">Loading…</div></div>';
+    h += '<h2>Personal WhatsApp – pass + group link</h2><div class="card" id="pwBox"></div>';
     h += '<h2>Main gate list</h2><div class="card"><div class="small" style="margin-bottom:8px">Everyone who said “coming”, sorted by arrival – earliest first. Name, roll number, class, phone, arrival date &amp; time, number of people and guest names – for the main gate team. Always the latest answers.</div><div class="row"><button class="btn" id="prGate">🖨️ Print main gate list</button><button class="btn light" id="dlGate">⬇ Main gate list (Excel)</button></div></div>';
     h += '<h2>Everyone</h2><div class="card"><input id="q" placeholder="Search name, email, phone, roll no…"><div style="overflow-x:auto"><table id="ppl"></table></div></div>';
 
@@ -466,8 +467,53 @@ a{color:var(--blue)}
       [].forEach.call(box.querySelectorAll('[data-wacopy]'), function (b) { b.onclick = function () { navigator.clipboard.writeText(r.msgs[+b.getAttribute('data-wacopy')].text).then(function () { b.textContent = 'Copied ✓'; }); }; });
     }).catch(function () { box.innerHTML = '<div class="small">Could not load – refresh the page.</div>'; });
   }
+  var PW_FILTER = 'todo', PW_Q = '';
+  function pwPhone(p) {
+    var d = String(p || '').replace(/[^0-9]/g, '');
+    if (d.length === 10) return '91' + d;
+    if (d.length === 11 && d.charAt(0) === '0') return '91' + d.slice(1);
+    if (d.length === 12 && d.indexOf('91') === 0) return d;
+    return d.length >= 11 ? d : '';
+  }
+  function pwText(p) {
+    var first = String(p.name || '').trim().split(/\s+/)[0]; if (first.length < 3) first = String(p.name || '').trim();
+    var grp = (ST && ST.settings && ST.settings['WhatsApp group link']) || 'https://chat.whatsapp.com/JjoVMNo5X641oBiQfGw2c3';
+    return 'Hi ' + first + '! 👋\nThis is the Alumni Relations team, IIT Gandhinagar. We are so excited to welcome you home for *Homecoming 2026* (19–20 December)!\n\n' +
+      '🎟️ *Your personal entry pass (QR):*\nhttps://iitgnalumni.github.io/homecoming2026/pass/?p=' + p.id + '\nPlease show this QR at the Registration Desk (outside the 300 Auditorium, Jibaben) when you arrive' + (p.people > 1 ? ' – it covers you and your guests' : '') + '.\n\n' +
+      '📲 *Join the Homecoming WhatsApp group* for live updates during the event:\n' + grp + '\n\nSee you soon! 😊\n– Office of Alumni Relations, IIT Gandhinagar';
+  }
+  function pwDraw() {
+    var box = $('pwBox'); if (!box) return;
+    var all = PEOPLE.filter(function (p) { return p.reply === 'Coming' && p.verified !== false; });
+    var done = all.filter(function (p) { return p.waSent; }).length;
+    var me = ''; try { me = localStorage.getItem('pwName') || ''; } catch (e) { }
+    var list = all.filter(function (p) { return (PW_FILTER === 'all' || (PW_FILTER === 'todo' ? !p.waSent : p.waSent)) && (!PW_Q || (p.name + ' ' + p.year + ' ' + p.phone).toLowerCase().indexOf(PW_Q) >= 0); })
+      .sort(function (a, b) { return String(a.year).localeCompare(String(b.year)) || a.name.localeCompare(b.name); });
+    box.innerHTML = '<div class="small" style="margin-bottom:10px">Tap <b>Send on WhatsApp</b> – WhatsApp opens a chat with that alumnus with a personal message already typed (their name, their own QR pass link and the group link). Just press <b>Send</b>. The row is then ticked ✓ so nobody messages the same person twice. Nothing is sent automatically.<br>Tip: send at a calm pace (not 100 in a few minutes) so WhatsApp does not treat it as spam; share the list among the team.</div>' +
+      '<div class="row" style="margin-bottom:8px;gap:8px;flex-wrap:wrap"><b>' + done + ' of ' + all.length + ' sent</b>' +
+      '<input id="pwMe" placeholder="Your name (who is sending)" value="' + esc(me) + '" style="width:200px">' +
+      '<input id="pwQ" placeholder="Search name / class / phone" value="' + esc(PW_Q) + '" style="width:200px">' +
+      ['todo', 'done', 'all'].map(function (f) { return '<button class="btn sm ' + (PW_FILTER === f ? '' : 'light') + '" data-pwf="' + f + '">' + { todo: 'Not sent', done: 'Sent', all: 'All' }[f] + '</button>'; }).join(' ') + '</div>' +
+      '<details style="margin-bottom:8px"><summary class="small" style="cursor:pointer">See the message</summary><div style="white-space:pre-wrap;background:#e7fbe9;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:14px">' + esc(all[0] ? pwText(all[0]) : '') + '</div></details>' +
+      '<div style="overflow-x:auto"><table><tr><th>Name</th><th>Class</th><th>Phone</th><th>Status</th><th></th></tr>' +
+      list.map(function (p) {
+        var ph = pwPhone(p.phone);
+        return '<tr><td><b>' + esc(p.name) + '</b></td><td>' + esc(p.year) + '</td><td>' + esc(p.phone) + '</td><td class="small">' + (p.waSent ? '✓ ' + esc(p.waSent) : '–') + '</td><td style="white-space:nowrap">' +
+          (ph ? '<a class="btn sm green" target="_blank" data-pws="' + esc(p.id) + '" href="https://wa.me/' + ph + '?text=' + encodeURIComponent(pwText(p)) + '">Send on WhatsApp</a>' : '<span class="small">no phone</span>') +
+          (p.waSent ? ' <button class="btn sm light" data-pwu="' + esc(p.id) + '">Undo</button>' : ' <button class="btn sm light" data-pwm="' + esc(p.id) + '">Mark sent</button>') + '</td></tr>';
+      }).join('') + '</table></div>';
+    var mark = function (id, on) { var p = PEOPLE.filter(function (x) { return x.id === id; })[0]; var who = ($('pwMe').value || '').trim();
+      call({ api: 'admin.row', id: id, do: 'wasent', value: on ? (who || true) : '' }).then(function (x) { if (x.ok && p) { p.waSent = x.waSent; pwDraw(); } else if (!x.ok) alert(x.error); }); };
+    $('pwMe').onchange = function () { try { localStorage.setItem('pwName', this.value.trim()); } catch (e) { } };
+    $('pwQ').oninput = function () { PW_Q = this.value.trim().toLowerCase(); var pos = this.selectionStart; pwDraw(); var q = $('pwQ'); q.focus(); try { q.setSelectionRange(pos, pos); } catch (e) { } };
+    [].forEach.call(box.querySelectorAll('[data-pwf]'), function (b) { b.onclick = function () { PW_FILTER = b.getAttribute('data-pwf'); pwDraw(); }; });
+    [].forEach.call(box.querySelectorAll('[data-pws]'), function (b) { b.addEventListener('click', function () { mark(b.getAttribute('data-pws'), true); }); });
+    [].forEach.call(box.querySelectorAll('[data-pwm]'), function (b) { b.onclick = function () { mark(b.getAttribute('data-pwm'), true); }; });
+    [].forEach.call(box.querySelectorAll('[data-pwu]'), function (b) { b.onclick = function () { mark(b.getAttribute('data-pwu'), false); }; });
+  }
   function bind() {
     bindAdmin2();
+    pwDraw();
     bindGate();
     dayDraw();
     waDraw();
